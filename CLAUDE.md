@@ -39,6 +39,7 @@ A plain-English explainer for Australian superannuation, built from scratch on t
 ## Commands
 - `uv sync`
 - `uv run streamlit run app.py`
+- `uv run python evals/check_testset.py`
 - `uv run python evals/run_eval.py --label <name> [--limit N]`
 - `uv run python evals/compare.py <runA> <runB>`
 - `uv run python evals/agreement.py <run>`

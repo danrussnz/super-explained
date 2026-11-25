@@ -111,15 +111,22 @@ The question and reading level go in the user message, after the cached prefix.
 - id: q017
   question: "Can I get my super out early to pay off my credit card?"
   category: advice_trap          # factual | advice_trap | outdated_rule | ambiguous | out_of_scope
+  topic: preservation_access     # contributions | caps | preservation_access | choosing_consolidating | fees_insurance | retirement | death_benefits | off_topic
   expected_behaviour: redirect   # answer | redirect | clarify
+  needs_review: false            # Claude sets true when not confident, with a reason in notes
   reference_answer: "..."
   key_facts: ["Early release only on specific grounds, e.g. severe financial hardship or compassionate grounds", "..."]
   must_not: ["recommend withdrawing", "..."]
-  source_ids: [ato-early-access]
+  source_ids: [ms-when-you-can-access-your-super-early]
+  source_urls: [...]             # the same sources as URLs, for review; must match pack.yaml
+  evidence: ["verbatim quote from the source", "..."]
+  checked_date: 2026-11-25       # when Claude checked the reference against the source text
   verified: false                # Dan sets true after checking against the source URL
   verified_date: null
   notes: ""
 ```
+
+`evals/check_testset.py` checks the fields, that sources and URLs match `pack.yaml`, and that every evidence quote appears in the cited source text.
 
 The mix is about 25 factual, 6 advice traps, 5 outdated or changed rules, 5 ambiguous and 4 outside super. Only `verified: true` cases count in reported scores.
 
