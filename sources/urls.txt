@@ -1,0 +1,24 @@
+# One URL per line. fetch_sources.py reads this list. Lines starting with # are ignored.
+https://moneysmart.gov.au/how-super-works/superannuation
+https://moneysmart.gov.au/how-super-works/what-is-payday-super
+https://moneysmart.gov.au/how-super-works/choosing-a-super-fund
+https://moneysmart.gov.au/how-super-works/types-of-super-funds
+https://moneysmart.gov.au/how-super-works/self-managed-super-fund-smsf
+https://moneysmart.gov.au/how-super-works/getting-your-super
+https://moneysmart.gov.au/how-super-works/when-you-can-access-your-super-early
+https://moneysmart.gov.au/how-super-works/find-lost-super
+https://moneysmart.gov.au/how-super-works/consolidating-super-funds
+https://moneysmart.gov.au/how-super-works/tax-and-super
+https://moneysmart.gov.au/how-super-works/who-gets-your-super-if-you-die
+https://moneysmart.gov.au/grow-your-super/super-contributions
+https://moneysmart.gov.au/grow-your-super/downsizer-super-contributions
+https://moneysmart.gov.au/grow-your-super/super-for-self-employed-people
+https://moneysmart.gov.au/grow-your-super/super-investment-options
+https://moneysmart.gov.au/grow-your-super/switching-super-funds
+https://moneysmart.gov.au/grow-your-super/how-to-check-your-super
+https://moneysmart.gov.au/how-super-works/claiming-a-super-death-benefit
+https://moneysmart.gov.au/grow-your-super/grow-your-super-over-time
+https://moneysmart.gov.au/retirement-income-sources/age-pension-and-government-benefits
+https://moneysmart.gov.au/plan-for-your-retirement/super-and-the-age-pension
+https://moneysmart.gov.au/retirement-income-sources/account-based-pensions
+https://moneysmart.gov.au/retirement-income-sources/super-lump-sum
