@@ -22,6 +22,22 @@ PRICE_PER_MTOK = {
 }
 
 
+# Rough tokens per call, for the cost estimate run_eval.py shows before a run.
+# Measured on the 26 Nov 2026 smoke run (6 answers), rounded up a little.
+EST_TOKENS_PER_ANSWER = {"input": 50, "cache_read": 53100, "output": 600}
+EST_TOKENS_PER_GRADE = {"input": 8500, "output": 1200}
+EST_CACHE_WRITE_TOKENS = 53100  # once per run, when the source pack is first cached
+
+
+def estimate_cost_usd(n_answers: int) -> float:
+    p = PRICE_PER_MTOK
+    a, g = EST_TOKENS_PER_ANSWER, EST_TOKENS_PER_GRADE
+    per_answer = a["input"] * p["input"] + a["cache_read"] * p["cache_read"] + a["output"] * p["output"]
+    per_grade = g["input"] * p["input"] + g["output"] * p["output"]
+    once = EST_CACHE_WRITE_TOKENS * p["cache_write"]
+    return (n_answers * (per_answer + per_grade) + once) / 1_000_000
+
+
 def cost_usd(usage) -> float:
     """Estimate the cost of one call from the API's usage object."""
     p = PRICE_PER_MTOK
