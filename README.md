@@ -16,7 +16,7 @@ Type a question, pick a reading level (`simple`, `standard` or `detailed`) and p
 
 ## How it works
 
-- `sources/` holds 23 Moneysmart pages as plain text, listed in `sources/pack.yaml`. Refresh them with `uv run python scripts/fetch_sources.py` (URLs in `sources/urls.txt`).
+- `sources/` holds 26 ATO and Moneysmart pages as plain text, listed in `sources/pack.yaml`. Refresh them with `uv run python scripts/fetch_sources.py` (URLs in `sources/urls.txt`).
 - `prompts/assistant_system.md` is the system prompt. The whole source pack goes into it and is cached.
 - `superx/assistant.py` returns structured JSON: response type (answer, redirect or clarify), the answer, source ids and a general-information flag. Source ids are limited to known ids and turned into links by the app, so the model never writes a URL.
 - `uv run python scripts/try_samples.py` runs five sample questions covering the advice guardrail and the reading levels.

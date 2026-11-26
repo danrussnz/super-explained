@@ -14,7 +14,7 @@ NOTICE = (
 
 st.set_page_config(page_title="Super Explained", page_icon="💬")
 st.title("Super Explained")
-st.write("Plain-English answers about Australian super, based on Moneysmart pages.")
+st.write("Plain-English answers about Australian super, based on ATO and Moneysmart pages.")
 
 client()  # loads .env
 if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -51,7 +51,7 @@ if submitted and question.strip():
             st.markdown("**Sources**")
             for source in result["sources"]:
                 st.markdown(
-                    f"- [{source['title']}]({source['url']}) (Moneysmart, updated {source['page_updated']})"
+                    f"- [{source['title']}]({source['url']}) ({source['publisher']}, updated {source['page_updated']})"
                 )
 
     with st.expander("Details"):

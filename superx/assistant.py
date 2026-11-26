@@ -91,7 +91,8 @@ def ask(question: str, level: str = "standard") -> dict:
     answer = json.loads(text)
     pack = load_pack()
     answer["sources"] = [
-        {"id": sid, "title": pack[sid]["title"], "url": pack[sid]["url"], "page_updated": pack[sid]["page_updated"]}
+        {"id": sid, "title": pack[sid]["title"], "url": pack[sid]["url"], "publisher": pack[sid]["publisher"],
+         "page_updated": pack[sid]["page_updated"]}
         for sid in answer["source_ids"]
         if sid in pack
     ]
