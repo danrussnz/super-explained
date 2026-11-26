@@ -38,37 +38,21 @@ You must withdraw a minimum amount from your account-based pension each year. Yo
 
 Use the table below to check the minimum percentage you must withdraw.
 
-Age at 1 July
+Age at 1 July | Annual payment as % of account balance
 
-Annual payment as % of account balance
+Under 65 | 4%
 
-Under 65
+65—74 | 5%
 
-4%
+75—79 | 6%
 
-65—74
+80—84 | 7%
 
-5%
+85—89 | 9%
 
-75—79
+90—94 | 11%
 
-6%
-
-80—84
-
-7%
-
-85—89
-
-9%
-
-90—94
-
-11%
-
-95+
-
-14%
+95+ | 14%
 
 You can withdraw more than the minimum amount at any time.
 

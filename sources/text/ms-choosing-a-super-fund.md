@@ -96,29 +96,17 @@ These sites offer some free information. Some also offer more detailed informati
 
 Instead, compare these features:
 
-What to compare
+What to compare | Why it matters
 
-Why it matters
+Investment options | Check the investment options your super fund offers to ensure there's something that matches your risk tolerance and time to retirement.
 
-Investment options
+Performance | You returns will depend on the performance of your investment options. Look at 5-year returns, or longer, for the same investment option across different super funds, to compare performance.
 
-Check the investment options your super fund offers to ensure there's something that matches your risk tolerance and time to retirement.
+Fees | Fees reduce your account balance over time. Look at the administration, investment and any other fees and how often they are charged.
 
-Performance
+Insurance | Insurance is a way to protect what you have if something goes wrong, but at a cost. Check what insurance cover you get automatically, the premiums (cost), and any exclusions or waiting periods that may apply. Also check what other insurance you can choose to apply for.
 
-You returns will depend on the performance of your investment options. Look at 5-year returns, or longer, for the same investment option across different super funds, to compare performance.
-
-Fees
-
-Fees reduce your account balance over time. Look at the administration, investment and any other fees and how often they are charged.
-
-Insurance
-
-Insurance is a way to protect what you have if something goes wrong, but at a cost. Check what insurance cover you get automatically, the premiums (cost), and any exclusions or waiting periods that may apply. Also check what other insurance you can choose to apply for.
-
-Services
-
-Compare online tools, advice, customer service options, and how easy it is to make changes.
+Services | Compare online tools, advice, customer service options, and how easy it is to make changes.
 
 Once you have the information you need, use our super calculator to compare how different funds will work for you.
 

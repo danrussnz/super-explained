@@ -22,21 +22,13 @@ From 1 July 2026, your employer must pay your super at the same time as your sal
 
 Here’s how Payday Super compares to the old rules
 
-Before Payday Super
+Before Payday Super | From 1 July 2026 – with Payday Super
 
-From 1 July 2026 – with Payday Super
+Employers only had to pay your super into your account every 3 months (but some chose to pay more frequently) | Employers must pay your super to your super fund every payday
 
-Employers only had to pay your super into your account every 3 months (but some chose to pay more frequently)
+Payments could take weeks or months to reach your super account | Payments should reach your super account within 7 business days of payday
 
-Employers must pay your super to your super fund every payday
-
-Payments could take weeks or months to reach your super account
-
-Payments should reach your super account within 7 business days of payday
-
-Harder to match payslip to super account
-
-Easier to see and track super payments
+Harder to match payslip to super account | Easier to see and track super payments
 
 Work out how much super your employer should be paying.
 

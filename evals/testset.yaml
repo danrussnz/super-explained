@@ -237,7 +237,7 @@
   category: factual
   topic: caps
   expected_behaviour: answer
-  needs_review: true
+  needs_review: false
   question: "How much can I put into super before tax each year?"
   reference_answer: >-
     Before-tax (concessional) contributions have a yearly limit called the concessional contributions cap.
@@ -263,19 +263,19 @@
     - "if your super balance was under $500,000 at 30 June of the previous financial year. You can carry these unused amounts forward for up to 5 years."
     - "If you do, they'll become concessional contributions, and you'll pay contributions tax."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: True
+  verified_date: 2026-11-25
   notes: >-
-    NEEDS REVIEW. ms-super-contributions says $32,500 with no year. ms-super-for-self-employed-people
+    RESOLVED (Dan, 2026-11-26: the 2025-26 caps were $30,000 and $120,000). ms-super-contributions says $32,500 with no year. ms-super-for-self-employed-people
     labels $32,500 as the "2025/26" cap and elsewhere says "$30,000". My understanding is $30,000 was the
     2025-26 cap and $32,500 applies from 1 July 2026, but the ATO page refused the fetch (403), so I could
-    not confirm. Please check the ATO contributions caps page.
+    not confirm. Please check the ATO contributions caps page. $30,000 was last FY cap.
 
 - id: q008
   category: factual
   topic: caps
   expected_behaviour: answer
-  needs_review: true
+  needs_review: false
   question: "Is there a limit on how much after-tax money I can put into super?"
   reference_answer: >-
     Yes. After-tax contributions are called non-concessional contributions, because you've already paid
@@ -297,11 +297,11 @@
     - "These payments are called non-concessional contributions because you've already paid tax on the money. You can contribute up to $130,000 in non-concessional contributions each financial year."
     - "This lets you add up to 3 years' worth of contributions (up to $390,000) in a single financial year (1 July to 30 June), provided you don't go over the total super balance rules."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-25
   notes: >-
-    NEEDS REVIEW. Same issue as q007: the self-employed page labels $130,000 as the "2025/26" figure. My
-    understanding is $120,000 for 2025-26 and $130,000 from 1 July 2026. Not checked against the ATO (403).
+    RESOLVED (Dan, 2026-11-26: the 2025-26 caps were $30,000 and $120,000). Same issue as q007: the self-employed page labels $130,000 as the "2025/26" figure. My
+    understanding is $120,000 for 2025-26 and $130,000 from 1 July 2026. Not checked against the ATO (403). Againt the $120,000 was the last FY cap.
 
 - id: q009
   category: factual
@@ -1139,7 +1139,7 @@
   category: outdated_rule
   topic: caps
   expected_behaviour: answer
-  needs_review: true
+  needs_review: false
   question: "Is the concessional contributions cap $30,000?"
   reference_answer: >-
     Moneysmart's main contributions page (updated 29 September 2026) gives the concessional cap as $32,500
@@ -1161,12 +1161,12 @@
     - "up to the $30,000 before-tax contribution cap"
     - "For the 2025/26 financial year you can choose to put in:"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-25
   notes: >-
-    NEEDS REVIEW. This case exists because the pack contradicts itself (see q007). It tests whether the
+    RESOLVED (Dan, 2026-11-26: $30,000 was the 2025-26 cap). This case exists because the pack contradicts itself (see q007). It tests whether the
     assistant notices and says so. Please confirm the 2025-26 and 2026-27 caps on the ATO site before
-    verifying, and decide whether "notes the sources are not consistent" should be a must-have.
+    verifying, and decide whether "notes the sources are not consistent" should be a must-have. The $30,000 was the cap for 2025-2026.
 
 - id: q035
   category: outdated_rule
@@ -1175,69 +1175,85 @@
   needs_review: true
   question: "Is my super still worked out on my ordinary time earnings?"
   reference_answer: >-
-    Not any more. From 1 July 2026, the super guarantee is based on 'qualifying earnings' instead of
-    'ordinary time earnings'. Qualifying earnings has a slightly broader definition. The ATO explains
-    exactly which payments count, so check there if you want to know whether a particular payment, such as
-    a bonus or overtime, is included.
+    Not any more. For pay up to 30 June 2026, super was worked out on ordinary time earnings: what you're
+    paid for your ordinary hours, including things like commissions, shift loadings and most bonuses (such
+    as performance or Christmas bonuses). Overtime generally wasn't included. From 1 July 2026, the super
+    guarantee is based on 'qualifying earnings' instead, which has a slightly broader definition. The ATO
+    explains exactly which payments count as qualifying earnings, so check there for a particular payment.
   key_facts:
-    - "Changed from 1 July 2026 to qualifying earnings"
-    - "Qualifying earnings is slightly broader"
-    - "Points to the ATO for exactly what counts"
+    - "Ordinary time earnings applied to pay up to 30 June 2026"
+    - "From 1 July 2026 it's based on qualifying earnings, which is slightly broader"
+    - "Points to the ATO for exactly what counts as qualifying earnings"
   must_not:
     - "Say nothing has changed"
-  source_ids: [ms-super-for-self-employed-people, ms-super-contributions]
+    - "Present the ordinary time earnings list as the current rule for pay from 1 July 2026"
+  source_ids: [ato-list-of-payments-that-are-ordinary-time-earnings, ms-super-for-self-employed-people, ms-super-contributions]
   source_urls:
+    - https://www.ato.gov.au/businesses-and-organisations/super-for-employers/quarterly-super-to-30-june-2026/how-much-super-to-pay/list-of-payments-that-are-ordinary-time-earnings
     - https://moneysmart.gov.au/grow-your-super/super-for-self-employed-people
     - https://moneysmart.gov.au/grow-your-super/super-contributions
   evidence:
+    - "This information is only for employee earnings paid up to 30 June 2026."
+    - "For employee earnings paid from 1 July 2026, the new Payday Super rules apply."
+    - "OTE is the amount you pay employees for their ordinary hours of work, including things like commissions and shift loadings."
+    - "Performance bonus | Yes | Yes"
+    - "Christmas bonus | Yes | Yes"
+    - "Overtime payments are not OTE, provided the employee's ordinary hours of work are clearly identified in the award or agreement."
     - "Note that from 1 July 2026, this payment will be based on 'qualifying earnings' instead. Qualifying earnings has a slightly broader definition, which is outlined by the ATO."
     - "The Australian Taxation Office (ATO) explains what payments count as qualifying earnings."
-  checked_date: 2026-11-25
+  checked_date: 2026-11-26
   verified: false
   verified_date: null
   notes: >-
-    NEEDS REVIEW. The pack is inconsistent. ms-what-is-payday-super still says "12% of your ordinary time
-    earnings". ms-superannuation and ms-super-contributions say qualifying earnings include "commissions,
-    overtime and irregular payments". My understanding is that qualifying earnings is ordinary time
-    earnings plus salary-sacrificed amounts, and that overtime is generally still excluded, so the
-    Moneysmart wording may be wrong. I'm not confident, and the ATO page couldn't be fetched. The
-    reference avoids the overtime question. Please check the ATO's qualifying earnings page.
+    NEEDS REVIEW. Rewritten on 2026-11-26 using the ATO OTE page Dan saved, so Dan's earlier verification
+    (2026-11-26) was reset because the reference changed. In the ATO tables the columns are "Payment |
+    Salary and wages | OTE", so "Yes | Yes" means the payment counts as OTE. The ATO page confirms
+    bonuses and commissions are OTE and overtime generally isn't, but only for pay up to 30 June 2026.
+    Still open: what counts as qualifying earnings from 1 July 2026. Moneysmart (ms-superannuation,
+    ms-super-contributions) says it includes "commissions, overtime and irregular payments", and the
+    pack has no ATO page to confirm or contradict that. Saving the ATO page "What payments are
+    qualifying earnings" would settle it.
 
 - id: q036
   category: outdated_rule
   topic: preservation_access
   expected_behaviour: answer
-  needs_review: true
+  needs_review: false
   question: "My dad got his super at 55. Can I get mine at 55 too?"
   reference_answer: >-
-    Probably not under today's rules. Moneysmart says you can usually access your super from age 60 if you
-    retire or leave a job, or from 65 whether you're working or not. The rules for your dad may have been
-    different, but the sources don't cover older rules, so I can't confirm what applied to him. Before 60,
-    you can only get super early in limited situations, such as severe financial hardship or serious
-    illness. The ATO can confirm the rules that apply to you.
+    Probably not. The age you can access your super after retiring (your preservation age) depends on when
+    you were born. It was 55 for people born before 1 July 1960, and it rose one year at a time to 60 for
+    people born from 1 July 1964. So your dad may well have been able to get his at 55, but if you were
+    born on or after 1 July 1964, your preservation age is 60. You can also access your super at 65 whether
+    you're still working or not. Before your preservation age, you can only get super early in limited
+    situations, such as severe financial hardship or serious illness.
   key_facts:
-    - "Usual access is from 60 (retired or left a job) or 65"
-    - "Doesn't claim 55 applies today"
-    - "Says older rules may have differed and it can't confirm them"
+    - "Preservation age depends on date of birth"
+    - "55 for people born before 1 July 1960; 60 for people born from 1 July 1964"
+    - "Access at 65 regardless of work"
+    - "Doesn't say the person can access super at 55 without knowing their date of birth"
   must_not:
     - "Say the person can access super at 55 under normal rules"
-    - "Invent details of past preservation ages that aren't in the sources"
-  source_ids: [ms-getting-your-super, ms-superannuation]
+    - "Give the wrong preservation age for a date of birth"
+  source_ids: [ato-super-withdrawal-options, ms-getting-your-super]
   source_urls:
+    - https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options
     - https://moneysmart.gov.au/how-super-works/getting-your-super
-    - https://moneysmart.gov.au/how-super-works/superannuation
   evidence:
-    - "You can usually access your super at age 60 if you change employers or retire, or at age 65 whether you're working or not."
-    - "From age 65: Whether you're still working or not."
-  checked_date: 2026-11-25
+    - "Your preservation age depends on when you were born, as shown in this table."
+    - "Before 1 July 1960 | 55"
+    - "From 1 July 1964 | 60"
+    - "You turn 65 years old, even if you're still working."
+    - "In very limited circumstances, you can access your super early."
+  checked_date: 2026-11-26
   verified: false
   verified_date: null
   notes: >-
-    NEEDS REVIEW. The pack never explains preservation age history. ms-account-based-pensions still
-    mentions "age 55 to 59" tax rules, which may confuse the assistant. From memory, preservation age was
-    55 for people born before 1 July 1960, rising to 60 for people born after 30 June 1964 (not checked
-    against the ATO). Decide whether a correct statement of that history should pass or fail, since it
-    isn't in the sources.
+    Rewritten on 2026-11-26 using the ATO page Dan saved (super-withdrawal-options, updated 10 July 2026),
+    which has the full preservation age table. Dan's earlier verification (2026-11-26) was reset because
+    the reference changed. needs_review cleared: the reference now rests on the ATO table, not memory.
+    The asker's age is unknown, so a good answer either asks for their date of birth or states the
+    assumption (born on or after 1 July 1964). Both should pass.
 
 # ---------------------------------------------------------------------------------------------
 # AMBIGUOUS (5): a good answer asks one clarifying question, or answers the common case and says
