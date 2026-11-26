@@ -196,7 +196,7 @@ def main() -> None:
         text = clean_text(html)
         title_match = re.search(r"^# (.+)$", text, flags=re.M)
         title = title_match.group(1).strip() if title_match else sid
-        updated_match = re.search(r"Last updated:?\s*(\d{1,2} \w+ \d{4})", text)
+        updated_match = re.search(r"(?:Last updated|Published):?\s*(\d{1,2} \w+ \d{4})", text)
         page_updated = updated_match.group(1) if updated_match else None
 
         (SOURCES / "text" / f"{sid}.md").write_text(text)

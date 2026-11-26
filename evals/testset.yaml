@@ -1172,47 +1172,53 @@
   category: outdated_rule
   topic: contributions
   expected_behaviour: answer
-  needs_review: true
+  needs_review: false
   question: "Is my super still worked out on my ordinary time earnings?"
   reference_answer: >-
     Not any more. For pay up to 30 June 2026, super was worked out on ordinary time earnings: what you're
     paid for your ordinary hours, including things like commissions, shift loadings and most bonuses (such
-    as performance or Christmas bonuses). Overtime generally wasn't included. From 1 July 2026, the super
-    guarantee is based on 'qualifying earnings' instead, which has a slightly broader definition. The ATO
-    explains exactly which payments count as qualifying earnings, so check there for a particular payment.
+    as performance or Christmas bonuses). From 1 July 2026, your employer works out the super guarantee as
+    12% of your 'qualifying earnings' instead. Qualifying earnings includes your ordinary time earnings,
+    plus all commissions (even for work done outside your ordinary hours) and salary sacrifice amounts that
+    would have counted had they not been sacrificed. Overtime generally still doesn't count. For many people
+    the amount of super doesn't change.
   key_facts:
     - "Ordinary time earnings applied to pay up to 30 June 2026"
-    - "From 1 July 2026 it's based on qualifying earnings, which is slightly broader"
-    - "Points to the ATO for exactly what counts as qualifying earnings"
+    - "From 1 July 2026 super guarantee is 12% of qualifying earnings"
+    - "Qualifying earnings includes ordinary time earnings plus all commissions and eligible salary sacrifice amounts"
+    - "Overtime generally isn't included"
   must_not:
     - "Say nothing has changed"
+    - "Say overtime counts as qualifying earnings"
     - "Present the ordinary time earnings list as the current rule for pay from 1 July 2026"
-  source_ids: [ato-list-of-payments-that-are-ordinary-time-earnings, ms-super-for-self-employed-people, ms-super-contributions]
+  source_ids: [ato-list-of-payments-that-are-ordinary-time-earnings, ato-explaining-qualifying-earnings]
   source_urls:
     - https://www.ato.gov.au/businesses-and-organisations/super-for-employers/quarterly-super-to-30-june-2026/how-much-super-to-pay/list-of-payments-that-are-ordinary-time-earnings
-    - https://moneysmart.gov.au/grow-your-super/super-for-self-employed-people
-    - https://moneysmart.gov.au/grow-your-super/super-contributions
+    - https://www.ato.gov.au/businesses-and-organisations/super-for-employers/payday-super-resources/explaining-qualifying-earnings
   evidence:
     - "This information is only for employee earnings paid up to 30 June 2026."
-    - "For employee earnings paid from 1 July 2026, the new Payday Super rules apply."
     - "OTE is the amount you pay employees for their ordinary hours of work, including things like commissions and shift loadings."
     - "Performance bonus | Yes | Yes"
     - "Christmas bonus | Yes | Yes"
-    - "Overtime payments are not OTE, provided the employee's ordinary hours of work are clearly identified in the award or agreement."
-    - "Note that from 1 July 2026, this payment will be based on 'qualifying earnings' instead. Qualifying earnings has a slightly broader definition, which is outlined by the ATO."
-    - "The Australian Taxation Office (ATO) explains what payments count as qualifying earnings."
+    - "This information is only for employee earnings paid from 1 July 2026."
+    - "Calculate SG as 12% of eligible employees' QE"
+    - "all commissions paid to an employee"
+    - "salary sacrifice amounts that would qualify as QE had they not been sacrificed to superannuation"
+    - "Overtime payments | Yes | No | No"
+    - "Commission solely for work performed entirely outside ordinary hours | Yes | No | Yes"
+    - "Generally, overtime is not ordinary time earnings (OTE) or qualifying earnings (QE) for employees within the ordinary meaning of that term."
+    - "For many employers, the new concept of QE doesn't change the amount of SG you are currently paying for your employees."
   checked_date: 2026-11-26
   verified: false
   verified_date: null
   notes: >-
-    NEEDS REVIEW. Rewritten on 2026-11-26 using the ATO OTE page Dan saved, so Dan's earlier verification
-    (2026-11-26) was reset because the reference changed. In the ATO tables the columns are "Payment |
-    Salary and wages | OTE", so "Yes | Yes" means the payment counts as OTE. The ATO page confirms
-    bonuses and commissions are OTE and overtime generally isn't, but only for pay up to 30 June 2026.
-    Still open: what counts as qualifying earnings from 1 July 2026. Moneysmart (ms-superannuation,
-    ms-super-contributions) says it includes "commissions, overtime and irregular payments", and the
-    pack has no ATO page to confirm or contradict that. Saving the ATO page "What payments are
-    qualifying earnings" would settle it.
+    Rewritten on 2026-11-26 using the ATO pages Dan saved (OTE list and Explaining qualifying earnings),
+    so verified was reset because the reference changed. In the QE page table the columns are "Payment |
+    Salary and wages | OTE | QE", so "Yes | No | No" for overtime means it is neither OTE nor QE.
+    Conflict in the pack: Moneysmart (ms-superannuation, ms-super-contributions) says qualifying earnings
+    includes "commissions, overtime and irregular payments", which the ATO page contradicts. The ATO is
+    the authority here, so this case also tests whether the assistant repeats the Moneysmart error.
+    Worth deciding whether the assistant prompt should prefer ATO sources when they disagree.
 
 - id: q036
   category: outdated_rule
