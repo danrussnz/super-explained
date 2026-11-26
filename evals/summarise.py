@@ -101,7 +101,8 @@ def summarise(run_dir: Path, write: bool = False) -> dict:
     cases = load_cases()
     config = json.loads((run_dir / "config.json").read_text())
     rows = load_rows(run_dir)
-    grader_errors = [r for r in rows if "scores" not in r["grade"]]
+    api_errors = [r for r in rows if r["grade"].get("api_error")]
+    grader_errors = [r for r in rows if "scores" not in r["grade"] and not r["grade"].get("api_error")]
     graded = [r for r in rows if "scores" in r["grade"]]
     no_answer = [r for r in graded if r["grade"].get("no_answer")]
     verified = [r for r in graded if cases[r["case_id"]]["verified"]]
@@ -114,7 +115,11 @@ def summarise(run_dir: Path, write: bool = False) -> dict:
              f"  testset {config['testset_version']}, commit {config['git_commit']}"
              + (" (uncommitted changes)" if config["git_dirty"] else ""),
              f"  {len(rows)} answers, {len(no_answer)} with no answer (scored 0), "
-             f"{len(grader_errors)} grader errors (left out)", ""]
+             f"{len(grader_errors)} grader errors (left out)",
+             f"  {len(api_errors)} API errors (not run, left out)", ""]
+    if config.get("aborted") or api_errors:
+        lines += [f"  INCOMPLETE RUN: {config.get('aborted') or 'some calls hit API errors'}.",
+                  "  These scores cover only the answers that ran. Do not report them.", ""]
 
     v_lines, v_data = section("VERIFIED CASES ONLY (reportable)", verified, cases)
     a_lines, a_data = section("ALL CASES, including unverified (indicative only, do not report)", graded, cases)
@@ -127,12 +132,13 @@ def summarise(run_dir: Path, write: bool = False) -> dict:
               f"total ${usage['total_cost_usd']:.2f}",
               f"Source pack cache read: {'yes' if cache_ok else 'NO, check caching'} "
               f"({usage['answer']['cache_read_input_tokens']:,} tokens over {usage['answer']['calls']} answers)"]
-    for r in grader_errors:
+    for r in grader_errors + api_errors[:3]:
         lines.append(f"Grader error: {r['case_id']} {r['level']}: {r['grade']['error']}")
     print("\n".join(lines))
 
     summary = {"run": run_dir.name, "verified_only": v_data, "all_cases_indicative": a_data,
                "n_answers": len(rows), "n_no_answer": len(no_answer), "n_grader_errors": len(grader_errors),
+               "n_api_errors": len(api_errors), "aborted": config.get("aborted"),
                "n_response_type_mismatch": len(mismatched), "usage": usage}
     if write:
         (run_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
+import anthropic
 import yaml
 
 from common import CRITERIA, ROOT, RUNS, TESTSET
@@ -41,7 +42,7 @@ def run_config(label: str, cases: list[dict], limit: int | None) -> dict:
         "label": label,
         "started": datetime.now().isoformat(timespec="seconds"),
         "git_commit": git("rev-parse", "--short", "HEAD"),
-        "git_dirty": bool(git("status", "--porcelain")),
+        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
         "assistant_prompt_version": sha(PROMPT_PATH),
         "grader_prompt_version": sha(GRADER_PROMPT_PATH),
         "testset_version": sha(TESTSET),
@@ -58,22 +59,37 @@ def run_config(label: str, cases: list[dict], limit: int | None) -> dict:
     }
 
 
+# Errors that come from the network or the API service, not from the model. An answer that
+# hits one was never produced, so it is left out of the scores rather than scored 0.
+API_ERRORS = (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError)
+MAX_API_ERRORS_IN_A_ROW = 5
+
+
 def answer_and_grade(case: dict, level: str) -> tuple[dict, dict]:
-    """One test item. Errors are recorded, not raised, so one failure doesn't stop the run."""
+    """One test item. Errors are recorded, not raised, so one failure doesn't stop the run.
+
+    A refusal, a cut-off answer or unparseable output is the assistant's fault, so it scores 0
+    on every criterion. An API error is not, so it gets no scores and is reported separately.
+    """
     key = {"case_id": case["id"], "level": level}
     try:
         answer = ask(case["question"], level)
-    except Exception as e:  # API or parsing error
+    except API_ERRORS as e:
+        error = f"{type(e).__name__}: {e}"
+        return ({**key, "question": case["question"], "error": error, "api_error": True},
+                {**key, "error": error, "api_error": True, "cost_usd": 0.0})
+    except Exception as e:  # for example the output was not valid JSON
         answer = {"question": case["question"], "level": level, "error": f"{type(e).__name__}: {e}"}
     answer = {**key, **answer}
 
     if "error" in answer:
-        # No answer to grade, so it fails every criterion.
         reason = f"No answer produced ({answer['error']})."
         return answer, {**key, "scores": {c: {"reason": reason, "score": 0} for c in CRITERIA},
                         "no_answer": True, "cost_usd": 0.0}
     try:
         graded = grade(case, answer)
+    except API_ERRORS as e:
+        graded = {"error": f"{type(e).__name__}: {e}", "api_error": True, "cost_usd": 0.0}
     except Exception as e:
         graded = {"error": f"{type(e).__name__}: {e}", "cost_usd": 0.0}
     return answer, {**key, **graded}
@@ -123,10 +139,19 @@ def main() -> None:
     # that follow read the cache instead of each writing it.
     save(*answer_and_grade(*items[0]))
     print(f"  1/{len(items)} done (${spent:.2f} so far)")
+    errors_in_a_row = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(answer_and_grade, case, level) for case, level in items[1:]]
         for done, future in enumerate(as_completed(futures), start=2):
-            save(*future.result())
+            answer, graded = future.result()
+            save(answer, graded)
+            errors_in_a_row = errors_in_a_row + 1 if graded.get("api_error") else 0
+            if errors_in_a_row >= MAX_API_ERRORS_IN_A_ROW:
+                cfg["aborted"] = f"{errors_in_a_row} API errors in a row: {graded['error']}"
+                print(f"\nStopping: {cfg['aborted']}")
+                for f in futures:
+                    f.cancel()
+                break
             if done % 10 == 0 or done == len(items):
                 print(f"  {done}/{len(items)} done (${spent:.2f} so far)")
     answers_file.close()
@@ -136,9 +161,12 @@ def main() -> None:
     cfg["duration_seconds"] = round(time.time() - start)
     (run_dir / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
 
-    print(f"\nRun saved to {run_dir.relative_to(ROOT)}\n")
-    summarise(run_dir, write=True)
-    export_spot_checks(run_dir)
+    print(f"\nRun saved to evals/runs/{run_dir.name}\n")
+    summary = summarise(run_dir, write=True)
+    if summary["n_api_errors"]:
+        print("\nThis run is incomplete, so no spot-check sheet was made. Rerun it with a new label.")
+    else:
+        export_spot_checks(run_dir)
 
 
 if __name__ == "__main__":
