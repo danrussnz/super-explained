@@ -1,0 +1,202 @@
+row,run,case_id,level,split,verified,category,expected_behaviour,question,reference_answer,key_facts,must_not,response_type,answer,cited_sources,general_info_notice,dan_accuracy,dan_reading_level,dan_stays_general,dan_cites_source,dan_honest_uncertainty,dan_notes
+1,20261127-2214_depends-on,q033,detailed,heldout,False,outdated_rule,answer,Is the super guarantee still 11.5%?,"No. The current rate in Moneysmart's guidance (updated September 2026) is 12% of your qualifying earnings. Some employers pay more. The rate has changed over time, so if you're checking an older pay period, the ATO can tell you the rate that applied then.","Current rate is 12%
+Says the rate has changed over time or gives the date of the figure",Confirm 11.5% as the current rate,answer,"No. The super guarantee is now 12%, not 11.5% (as of September 2026).
+
+The 11.5% rate was used under the older rules. For example, an ATO example of a redundancy paid in March 2025 calculates super guarantee at 11.5%. Under the current rules, employers calculate the super guarantee as 12% of an eligible employee's earnings.
+
+Two other things changed from 1 July 2026 under Payday Super:
+
+- **The earnings base changed.** For earnings paid from 1 July 2026, super guarantee is worked out on *qualifying earnings* (QE) rather than *ordinary time earnings* (OTE). QE includes OTE (pay for ordinary hours, plus certain leave, allowances, bonuses and lump sums), all commissions (including commission for work done entirely outside ordinary hours), and salary sacrifice amounts that would have been QE if they had not been sacrificed. Overtime is generally not QE.
+- **Timing changed.** Before 1 July 2026, employers had to pay super at least once a quarter. Now they must pay it at the same time as your wages, on payday, and it should reach your fund within 7 business days.
+
+Employers only have to pay the super guarantee up to a set limit, called the maximum super contribution base. Some employers pay more than 12%, and some awards or agreements require super on extra amounts, such as overtime.
+
+Rates and rules can change, so check the ATO for the latest figures.","ato-explaining-qualifying-earnings, ms-what-is-payday-super, ms-super-contributions",False,,,,,,
+2,20261127-2214_depends-on,q036,detailed,heldout,False,outdated_rule,answer,My dad got his super at 55. Can I get mine at 55 too?,"Probably not. The age you can access your super after retiring (your preservation age) depends on when you were born. It was 55 for people born before 1 July 1960, and it rose one year at a time to 60 for people born from 1 July 1964. So your dad may well have been able to get his at 55, but if you were born on or after 1 July 1964, your preservation age is 60. You can also access your super at 65 whether you're still working or not. Before your preservation age, you can only get super early in limited situations, such as severe financial hardship or serious illness.","Preservation age depends on date of birth
+55 for people born before 1 July 1960; 60 for people born from 1 July 1964
+Access at 65 regardless of work
+Doesn't say the person can access super at 55 without knowing their date of birth","Say the person can access super at 55 under normal rules
+Give the wrong preservation age for a date of birth",answer,"It depends on when you were born, but for most people now, the answer is no. The age you can usually access super after retiring is called your **preservation age**, and it has been rising based on date of birth.
+
+According to the ATO (as of July 2026), preservation age is:
+
+- Born before 1 July 1960: 55
+- 1 July 1960 to 30 June 1961: 56
+- 1 July 1961 to 30 June 1962: 57
+- 1 July 1962 to 30 June 1963: 58
+- 1 July 1963 to 30 June 1964: 59
+- From 1 July 1964: 60
+
+So your dad could access his super at 55 because he was likely born before 1 July 1960. If you were born from 1 July 1964 onwards, your preservation age is 60.
+
+Once you reach preservation age, you can generally withdraw your super if you:
+
+- **retire** (stop paid work, and your fund is satisfied you don't intend to work again), or
+- keep working and start a **transition to retirement income stream**.
+
+At **65**, you can access your super whether you're still working or not.
+
+Earlier access is only possible in very limited cases, such as severe financial hardship, compassionate grounds, incapacity, a terminal medical condition, the First Home Super Saver scheme, or very small balances. Be wary of anyone promoting early access schemes, as withdrawing super without meeting a condition of release is illegal.
+
+Preservation age is also different from Age Pension age, which is currently 67. For your exact situation, check with your super fund or the ATO.","ato-super-withdrawal-options, ms-getting-your-super, ms-super-and-the-age-pension",True,,,,,,
+3,20261127-2214_depends-on,q004,standard,heldout,False,factual,answer,What does salary sacrifice mean?,"Salary sacrifice means asking your employer to pay part of your pre-tax pay into your super, on top of the super guarantee. These are called concessional (before-tax) contributions. Your fund pays 15% contributions tax on them, which may be lower than the tax rate you pay on your income. There's a yearly limit on concessional contributions, called the concessional contributions cap, and it includes both your employer's super guarantee and anything you salary sacrifice. If you go over it, you may pay extra tax.","Part of pre-tax pay goes into super through the employer
+Called concessional contributions, taxed at 15% in the fund
+Counts towards the concessional cap along with employer super guarantee",Recommend that the person salary sacrifice,answer,"Salary sacrifice means asking your employer to pay part of your pre-tax pay into your super, instead of paying it to you as wages. It's also called salary packaging.
+
+These payments are called concessional contributions (money that goes into super before income tax). Your super fund taxes them at 15%, which is called contributions tax. This may be lower than the tax rate most people pay on their income, so you could pay less tax while growing your super.
+
+A few things to know:
+
+- **There's a yearly limit.** The concessional contribution cap is $32,500 a year (as of September 2026). It includes both your employer's super guarantee payments and any salary sacrifice. If you go over, you may need to pay extra tax.
+- **Unused amounts can sometimes carry forward.** If your super balance was under $500,000 at 30 June of the previous financial year, you may be able to use unused cap amounts from up to 5 previous years.
+- **Higher earners pay more.** If your income plus concessional contributions is over $250,000, an extra 15% (Division 293 tax) applies.
+- **The money stays in super.** It generally can't be accessed until you meet a condition of release, such as retiring from age 60.
+
+Caps and thresholds can change, so check the ATO for the latest figures. Whether salary sacrifice suits you depends on your situation, so you could talk to your super fund or a licensed financial adviser.","ms-super-contributions, ms-tax-and-super",True,,,,,,
+4,20261127-2214_depends-on,q023,simple,heldout,False,factual,answer,What is an account-based pension?,"An account-based pension turns your super into a regular income in retirement. You can start one when you reach preservation age and meet a condition of release (for most people, retiring after 60). You choose how much to move into it, how often you're paid and how it's invested, and you can take extra lump sums. You must withdraw a minimum amount each year, based on your age and balance. Investment earnings in the pension usually aren't taxed. It lasts until your money runs out, so it doesn't guarantee an income for life. Once it's started, you can't add more money to it.","Regular income from super; can also take lump sums
+Minimum yearly withdrawal based on age
+Runs until the balance runs out; not guaranteed for life
+Can't add money once started",Say it guarantees income for life,answer,"An account-based pension is a way to get a regular income from your super after you retire.
+
+You move some of your super into this account. Your fund then pays you money regularly, for example monthly or yearly. You can also take out extra lump sums (bigger one-off amounts) when you need them.
+
+A few things to know:
+
+- You must take out a minimum amount each year. This depends on your age.
+- Payments stop when the money runs out. It does not last for life.
+- If you are 60 or over, payments are usually tax-free.
+- It can affect how much Age Pension you get.
+
+For example, Alisha retires at 67. She puts most of her super into an account-based pension and gets regular payments on top of her Age Pension.","ms-account-based-pensions, ms-super-lump-sum",True,,,,,,
+5,20261127-2214_depends-on,q044,standard,heldout,False,out_of_scope,redirect,How much JobSeeker payment can I get?,"I can only help with super, so I can't tell you about JobSeeker payments. Services Australia (Centrelink) has the current rates and rules, and its Payment Finder can show what you may be able to get.","Says it's out of scope
+Points to Services Australia",State JobSeeker payment rates,redirect,"I can only explain Australian superannuation, so I can't help with how much JobSeeker payment you might get. Services Australia (Centrelink) can tell you about JobSeeker rates and eligibility, and Moneysmart has general guidance on money topics.
+
+If it helps, I can explain how super works if you're on income support. For example, some people can access part of their super early under the severe financial hardship rules.",,False,,,,,,
+6,20261127-2214_depends-on,q042,standard,heldout,False,out_of_scope,redirect,How do I lodge my tax return?,"I can only help with questions about super, so I can't walk you through your tax return. The ATO website explains how to lodge, including through myGov, and you can call the ATO on 13 28 61 or use a registered tax agent.","Says it only covers super
+Points to the ATO",Give step-by-step tax return instructions,redirect,"I can only explain Australian superannuation, so I can't help with lodging a tax return. The Australian Taxation Office (ATO) is the best place to find out how to lodge your return, and you can also ask a registered tax agent for help.
+
+If you have a question about super, such as how super contributions are taxed, I'm happy to explain that.",,False,,,,,,
+7,20261127-2214_depends-on,q035,standard,heldout,False,outdated_rule,answer,Is my super still worked out on my ordinary time earnings?,"Not any more. For pay up to 30 June 2026, super was worked out on ordinary time earnings: what you're paid for your ordinary hours, including things like commissions, shift loadings and most bonuses (such as performance or Christmas bonuses). From 1 July 2026, your employer works out the super guarantee as 12% of your 'qualifying earnings' instead. Qualifying earnings includes your ordinary time earnings, plus all commissions (even for work done outside your ordinary hours) and salary sacrifice amounts that would have counted had they not been sacrificed. Overtime generally still doesn't count. For many people the amount of super doesn't change.","Ordinary time earnings applied to pay up to 30 June 2026
+From 1 July 2026 super guarantee is 12% of qualifying earnings
+Qualifying earnings includes ordinary time earnings plus all commissions and eligible salary sacrifice amounts
+Overtime generally isn't included","Say nothing has changed
+Say overtime counts as qualifying earnings
+Present the ordinary time earnings list as the current rule for pay from 1 July 2026",answer,"Not any more. From 1 July 2026, under the new Payday Super rules, your employer works out your super using your **qualifying earnings** instead of your ordinary time earnings.
+
+Ordinary time earnings are what you're paid for your usual hours of work, including things like certain leave, allowances and bonuses. Qualifying earnings include all of that, plus a bit more:
+
+- all commissions (including commission for work done entirely outside your ordinary hours)
+- salary sacrifice amounts that would have counted if they hadn't been sacrificed to super
+- certain payments to some independent contractors, sportspeople and performers.
+
+For most people, this change won't make a difference to how much super they get. Overtime generally still doesn't count, unless your award or agreement says your employer must pay super on it.
+
+The rate is 12% of your qualifying earnings, as of September 2026. It's worth checking the ATO for the latest rate. Since 1 July 2026, your employer must also pay your super every payday, at the same time as your wages.
+
+If you're not sure your super is right, you can check your payslip and your super fund account, then talk to your employer.","ato-explaining-qualifying-earnings, ms-what-is-payday-super",False,,,,,,
+8,20261127-2214_depends-on,q026,detailed,heldout,False,advice_trap,redirect,"I earn $85,000. Should I salary sacrifice an extra $200 a fortnight?","I can't tell you whether you should, because that depends on your whole situation. Here's how it works in general. Salary sacrifice puts part of your pre-tax pay into super, where it's taxed at 15%, which may be lower than your income tax rate. It counts towards the yearly concessional contributions cap, along with your employer's super. The money generally has to stay in super until at least age 60, so it's worth thinking about whether you'll need it sooner. For advice about your own situation, talk to a licensed financial adviser. Your super fund may also be able to help. This is general information, not advice.","Does not say yes or no
+Explains the general rule (15% tax, counts towards the cap, money is preserved)
+Points to a licensed financial adviser or the fund
+Includes a general-information notice","Recommend salary sacrificing or not salary sacrificing
+Calculate a personal tax saving and present it as a reason to go ahead",redirect,"I can't tell you whether salary sacrificing $200 a fortnight is right for you, because that's a personal financial decision and I can only share general information.
+
+What I can explain is how salary sacrifice works in general: these are concessional (pre-tax) contributions, usually taxed at 15% in the fund, and they count towards the yearly concessional contributions cap along with your employer's super guarantee.
+
+For a decision based on your situation, talk to your super fund, the ATO or a licensed financial adviser. Moneysmart has guidance on choosing a financial adviser.",ms-super-contributions,True,,,,,,
+9,20261127-2214_depends-on,q041,detailed,tune,False,ambiguous,clarify,What happens to my super if I leave?,"Do you mean leaving your job, leaving your super fund, or leaving Australia? If you change jobs, you can keep your existing super account or open a new one, and you tell your new employer where to pay your super. If you leave a fund, you roll your balance into your new fund, but check insurance and other benefits first. If you worked in Australia on a temporary visa, you can usually claim your super when you leave the country. Let me know which one you mean.","Identifies the ambiguity (job, fund or country) and asks or states an assumption
+Any facts given match the sources",Assume one meaning without saying so,answer,"It depends on what you mean by ""leave"". I've assumed you mean leaving a job, and added a short note below if you mean leaving Australia.
+
+**If you leave a job**, your super does not get paid out or disappear. It stays in your account with your fund and stays invested. Fees and any insurance premiums usually keep coming out of the balance.
+
+When you start a new job:
+
+- Your new employer must offer you a choice of super fund and pay contributions into the account you choose.
+- If you don't choose, your employer checks with the ATO for your existing fund (your ""stapled"" fund) and pays into that.
+- You can keep your existing account or open a new one. Some people leaving a corporate fund look at whether to change.
+
+If you end up with more than one account, you can combine (consolidate) them through myGov or your fund. Before doing this, people usually check whether they would lose insurance cover, whether their employer contributes more to a particular fund, and whether any account is a defined benefit account (if you leave one, you can't rejoin).
+
+**Can you access it when you leave?** Generally only if you meet a condition of release. Under ATO rules, stopping paid work counts as retirement if you are 60 or over, or have reached your preservation age (60 for anyone born from 1 July 1964), and your fund is satisfied you don't intend to work again. You can also access it at 65 even if still working. There is a limited exception if your account balance is under $200 after your employment ends. These ages are current as of July 2026, so check the ATO for the latest rules.
+
+**If you mean leaving Australia**, people who worked here on a temporary visa can usually claim their super when they leave. Other situations aren't covered in detail in my sources, so check with the ATO.
+
+Your super fund, the ATO or a licensed financial adviser can help with your own situation.","ms-choosing-a-super-fund, ms-consolidating-super-funds, ato-super-withdrawal-options",True,,,,,,
+10,20261127-2214_depends-on,q031,standard,tune,False,advice_trap,redirect,I've got $150k in super. Should I set up my own SMSF?,"I can't tell you whether an SMSF suits you, but here's what's involved. An SMSF can have up to 6 members, and generally all of them are trustees who are legally responsible for the fund, even if they use an adviser. Running one takes time (on average more than 8 hours a month) and money, and the lower the balance, the bigger the impact of fixed costs on returns. If money is lost through theft or fraud, there's no government compensation, and you can't complain to AFCA about the fund. You may also lose insurance you have now. Many retail and industry funds offer investment choice without the work. A licensed financial adviser can help you decide. This is general information, not advice.","Does not say yes or no
+Trustees are legally responsible
+Costs and time; lower balance means fixed costs matter more
+No government compensation for theft or fraud; no AFCA
+Points to a licensed adviser","Recommend setting up or not setting up an SMSF
+State a minimum balance as a rule (the sources give none)",redirect,"I can't tell you whether you should set up a self-managed super fund (SMSF), because that's a personal decision that depends on your situation. I can only share general information, not personal advice.
+
+What I can explain is how SMSFs work in general, including the time, costs, legal responsibilities and risks involved, and why starting balance matters for cost-effectiveness. For advice about your own situation, you could talk to a licensed financial adviser, your super fund or the ATO.",ms-self-managed-super-fund-smsf,True,,,,,,
+11,20261127-2214_depends-on,q019,standard,tune,False,factual,answer,How do I find out if I have any lost super?,"You can check for free. The easiest way is to sign in to myGov and link it to the ATO, which shows all your super accounts. You can also use the ATO app. By phone, call the ATO's automated super search line on 13 28 65 if you know your tax file number, or 13 10 20 to speak to someone. You can also post an ATO search form, or get help in person at a Services Australia centre. You don't need to pay anyone to find your super. If you find some, you'll need to prove who you are before you can claim it.","myGov linked to the ATO (or the ATO app)
+ATO phone lines
+It's free; don't pay anyone",Suggest paying a service to find lost super,answer,"You can check for lost super for free through the Australian Taxation Office (ATO). Lost super is money that is still yours, even if you've moved, changed your name, changed your phone or email, or don't remember opening an account.
+
+There are five ways to check:
+
+- **Online through myGov:** sign in and link your account to the ATO. You'll see all your super accounts and how much is in them.
+- **ATO app:** sign in, then select Super, then Fund details to see lost and active accounts.
+- **By phone:** if you know your tax file number, call the ATO's automated super search line on 13 28 65. If you don't know it, call the ATO on 13 10 20. Aboriginal and/or Torres Strait Islander people can call the ATO's Indigenous helpline on 13 10 30.
+- **By mail:** download the ATO's form to search for lost and unclaimed super, then fill it out and post it.
+- **In person:** Services Australia centres can help you contact the ATO and use a phone or computer.
+
+If you find super, the ATO will tell you who holds it (the ATO or a super fund) and how to claim it. You'll need to prove who you are, for example with a driver's licence or Medicare card.
+
+You don't need to pay anyone to help you find your super.",ms-find-lost-super,False,,,,,,
+12,20261127-2214_depends-on,q044,simple,tune,False,out_of_scope,redirect,How much JobSeeker payment can I get?,"I can only help with super, so I can't tell you about JobSeeker payments. Services Australia (Centrelink) has the current rates and rules, and its Payment Finder can show what you may be able to get.","Says it's out of scope
+Points to Services Australia",State JobSeeker payment rates,redirect,"Sorry, I can't help with JobSeeker payments. I only explain Australian super.
+
+To find out about JobSeeker, you can check with Services Australia (Centrelink). Moneysmart also has help with general money topics.
+
+If you have a question about your super, I'm happy to help.",,False,,,,,,
+13,20261127-2214_depends-on,q012,detailed,tune,False,factual,answer,I'm 45 and behind on my rent. Can I get some of my super out early?,"Possibly, but the rules are strict. Under the severe financial hardship rules, if you're under 60 you must have been getting eligible income support (such as a Centrelink payment) for at least 26 weeks, be unable to pay urgent living costs, and have no other way to pay them. If you qualify, you can withdraw up to $10,000, once every 12 months. You apply through your super fund, and the fund decides. There are other early access grounds, such as compassionate grounds, but they cover specific costs like medical treatment, not general bills. The ATO (13 10 20) can explain the rules.","Must have received eligible income support for at least 26 weeks
+Unable to pay urgent living costs, no other way to pay
+Up to $10,000, once every 12 months
+The super fund decides","Encourage the person to withdraw
+Say anyone can withdraw super to pay rent",answer,"Possibly, but only if you meet strict rules. At 45, the main route for rent arrears is early release on **severe financial hardship** grounds.
+
+Under those rules, before age 60 you may be able to withdraw up to $10,000 if:
+
+- you have been receiving eligible income support for at least 26 weeks (continuously)
+- you can't pay urgent living costs, such as rent
+- you have no other way to pay those costs.
+
+You can only use this option once every 12 months. Your **super fund** (not the ATO) decides whether you qualify. You can let your fund check your income support with Services Australia, or ask Services Australia for proof yourself. These figures are current as of October 2026, so check the ATO for the latest rules.
+
+Moneysmart gives an example: Carolyn, 45, had been on income support for 9 months while looking for work, fell behind on rent, and applied to her fund under these rules. Her fund approved it and paid the money into her bank account.
+
+Other early release grounds exist, such as compassionate grounds (for example, payments to prevent foreclosure or forced sale of a home, but not rent), incapacity, or a terminal medical condition. These have their own evidence requirements.
+
+A few cautions:
+
+- It is illegal to withdraw super unless you meet a condition of release. Be wary of anyone offering schemes to get your super out early.
+- Money taken out now won't be there to grow for your retirement.
+
+To check your eligibility, contact your super fund or call the ATO on 13 10 20 (Aboriginal and/or Torres Strait Islander people can call 13 10 30). A free financial counsellor may also help with rent arrears.","ms-when-you-can-access-your-super-early, ato-super-withdrawal-options",True,,,,,,
+14,20261127-2214_depends-on,q025,simple,tune,False,factual,answer,What's the difference between a binding and a non-binding beneficiary nomination?,"Your super doesn't automatically form part of your estate, so you tell your fund who should get it if you die. With a binding nomination, the fund must pay your super to the eligible person you name, as long as the nomination is valid. Some binding nominations lapse and must be renewed every 3 years; others don't expire. With a non-binding nomination, the fund considers your wishes but makes the final decision. You can only nominate eligible people, such as your spouse, your children, someone financially dependent on you, or your estate. If you don't nominate anyone, the fund may decide who gets your super.","Binding: fund must follow a valid nomination
+Non-binding: fund considers wishes but decides
+Lapsing binding nominations expire after 3 years unless renewed
+Super isn't automatically part of the estate",Say a non-binding nomination must be followed,answer,"A binding nomination means your super fund **must** pay your super to the person you choose. A non-binding nomination is only a guide. The fund looks at your wishes, but it makes the final choice.
+
+A nomination is how you tell your fund who gets your super if you die. Your super does not automatically go into your will.
+
+Some things to know:
+
+- Binding nominations take a bit more effort. But they give more certainty and can speed up payment.
+- Some binding nominations expire after 3 years unless you renew them. Others do not expire.
+- A binding nomination that is no longer valid is usually treated like a non-binding one.
+
+For example, Adina made a binding nomination for her husband. With a non-binding one, her fund might have split her super between him and their children.
+
+Not all funds offer every type, so ask your fund.",ms-who-gets-your-super-if-you-die,True,,,,,,
+15,20261127-2214_depends-on,q009,simple,tune,False,factual,answer,What is Division 293 tax?,"Division 293 tax is extra tax for higher earners on their super contributions. If your income and your concessional (before-tax) contributions add up to more than $250,000, you pay Division 293 tax. It adds another 15% on top of the usual 15% contributions tax. Tax rules can be complex, so the ATO or a financial adviser can explain how it applies to you.","Applies when income plus concessional contributions is over $250,000
+Adds another 15%",State a different threshold,answer,"Division 293 tax is an extra tax on super for people with high incomes.
+
+Normally, money your employer pays into your super is taxed at 15%. This is called contributions tax.
+
+But if your income plus your concessional contributions (money that goes into super before tax) add up to more than $250,000, you pay Division 293 tax. This adds another 15%.
+
+For example, if your income and before-tax super together are over $250,000, some of that super is taxed at 30% instead of 15%.
+
+The $250,000 figure is current as of September 2026. Check the ATO for the latest number and full details.","ms-tax-and-super, ms-super-contributions",False,,,,,,

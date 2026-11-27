@@ -60,6 +60,25 @@ What the indicative results show:
 - The assistant adds facts from outside the source pack, mostly in detailed answers (cites_source passes 33% at detailed level).
 - Ambiguous questions are the weakest category (accuracy 53%, honest uncertainty 47%). The assistant answered 13 of 15 without asking a clarifying question, usually without saying what it assumed.
 
+## M6: one assistant change
+
+**Change:** the assistant prompt (`88ea6d5e5e37`) now tells the assistant that when an answer depends on something the person has not said, the first sentence should say what it depends on. It should then cover the main cases or say what it assumed. The examples in the prompt are not test-set questions. The grader stayed at v2.
+
+**Run:** `20261127-2214_depends-on`, 135 answers, USD $9.36. Compared with `20261127-2146_grader-v2` (same grader, old prompt).
+
+| | Accuracy | Level | General | Cites | Honest | All 5 |
+|---|---|---|---|---|---|---|
+| All 135, before | 84% | 92% | 100% | 59% | 91% | 44% |
+| All 135, after | 84% | 90% | 100% | 61% | 92% | 44% |
+| Ambiguous (15), before | 53% | 87% | 100% | 60% | 47% | 33% |
+| Ambiguous (15), after | 60% | 93% | 100% | 47% | 53% | 13% |
+| Verified (9), before | 100% | 89% | 100% | 56% | 100% | 44% |
+| Verified (9), after | 89% | 100% | 100% | 89% | 89% | 67% |
+
+**Result: no measurable improvement.** The assistant mostly followed the instruction: 10 of 15 ambiguous answers now open with "It depends on...". But the scores moved in both directions by about one answer per cell. "How much super should I have?" (q037) still does not say what it assumed, at any level. The verified-only gain (all 5 from 44% to 67%) is two answers out of nine.
+
+**Run-to-run noise is large.** Between the two runs, 73 answers flipped between pass and not-pass on some criterion (38 to pass, 35 to not-pass), with no overall change. Many flips are on answers the prompt change should not affect. For example, simple-level accuracy fell from 82% to 69% on factual questions, each time over a minor one-mark imprecision. So differences of a few points between runs cannot be told apart from noise. Measuring the noise properly needs the same run repeated unchanged, which the budget did not allow.
+
 ## Spend
 
-Eval spend so far: USD $18.00 (smoke runs $0.98, failed attempt $1.37, baseline $9.32, grader v2 re-grade $6.33).
+Eval spend so far: USD $27.36 (smoke runs $0.98, failed attempt $1.37, baseline $9.32, grader v2 re-grade $6.33, M6 run $9.36). This does not include calls made while building the app in M1 and M2.
