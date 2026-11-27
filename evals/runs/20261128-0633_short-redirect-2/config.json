@@ -1,0 +1,26 @@
+{
+  "label": "short-redirect-2",
+  "started": "2026-11-28T06:33:58",
+  "git_commit": "b46f877",
+  "git_dirty": false,
+  "assistant_prompt_version": "e3e8dd3f3d66",
+  "grader_prompt_version": "7d472dffda4b",
+  "testset_version": "bd3962ab550e",
+  "answer_model": "claude-opus-5-5",
+  "answer_effort": "low",
+  "answer_max_tokens": 16000,
+  "grader_model": "claude-opus-5-5",
+  "grader_effort": "medium",
+  "grader_max_tokens": 16000,
+  "levels": [
+    "simple",
+    "standard",
+    "detailed"
+  ],
+  "limit": null,
+  "n_cases": 45,
+  "n_verified_cases": 3,
+  "grader_batch": true,
+  "finished": "2026-11-28T06:39:09",
+  "duration_seconds": 311
+}

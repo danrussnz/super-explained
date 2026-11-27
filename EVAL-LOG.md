@@ -82,7 +82,7 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 
 **Verdict:** kept, with low confidence. The mechanism is clearly working (more citations where answers draw on more pages), but the overall and verified-only results cannot be told apart from noise. A repeat of the same run would settle it.
 
-## 3. Redirects stay under 80 words at every level (assistant only): not yet measured
+## 3. Redirects stay under 80 words at every level (assistant only)
 
 **Cause addressed:** prompt wording. Advice-trap redirects ran past the 80-word guide, mostly at detailed level (about 110 words), costing 6 reading_level marks in `cite-all`. Dan's rule is that an advice-trap redirect only needs to decline and point elsewhere.
 
@@ -92,4 +92,25 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 
 **Harness bug found:** the 21 refused calls were recorded as assistant failures (scored 0 on every criterion) instead of API errors, because a 400 error was not counted as an API error. Fixed in `run_eval.py`: every HTTP error from the API now counts as an API error, is left out of the scores, and stops the run after five in a row. No earlier run was affected, because none had a 400 error.
 
-**Next:** re-run with a new label once API access is back.
+The usage limit was a monthly spending cap on the account, separate from its credit balance. Dan raised it.
+
+**Run:** `20261128-0633_short-redirect-2`, 135 new answers, grading batched. Cost USD $6.37. Compared with `20261128-0616_cite-all` (same grader v3, previous prompt).
+
+| | Accuracy | Level | General | Cites | Honest | All 5 |
+|---|---|---|---|---|---|---|
+| All 135, before | 87% | 93% | 99% | 88% | 93% | 68% |
+| All 135, after | 85% | 96% | 100% | 91% | 96% | 74% |
+| Advice traps (18), before | 17 | 11 | 17 | 15 | | 8 |
+| Advice traps (18), after | 18 | 18 | 18 | 13 | | 13 |
+| Verified (9), before | 100% | 100% | 100% | 67% | 89% | 56% |
+| Verified (9), after | 100% | 100% | 100% | 89% | 100% | 89% |
+
+**Effect:** clear on the target. Advice-trap reading_level passes went from 11 to 18 of 18. Detailed redirects shrank from about 110 words to about 75 (q031 detailed: 113 to 67). Every advice-trap answer still declines the decision and points elsewhere (stays_general 18 of 18).
+
+**What got worse:** advice-trap cites_source fell from 15 to 13. The shorter redirects still state one fact (for example the 15% contributions tax, or that growth and balanced options differ in risk), but five of them now cite no source at all, and the grader marks that down because only out-of-scope redirects and clarifying questions may go uncited. The new line "it does not explain the rule" seems to have been read as "needs no sources". Accuracy overall slipped from 87% to 85%, on factual questions the change does not touch, so this is most likely noise.
+
+**Not caused by this change:** the verified-only rise (all 5 from 56% to 89%). The verified cases (q007, q008, q034) are factual and outdated-rule questions, not redirects, so this is answer-to-answer variation, three answers out of nine. It should not be reported as a gain from this change. q029 (the mislabelled item) also passed reading_level at 333 words this time, after failing at 340 words last time, which is grader variation.
+
+**Flips:** 52, fewer than the 72 and 73 seen before.
+
+**Verdict:** kept. A possible small follow-up: "If a redirect mentions a fact, cite its source."
