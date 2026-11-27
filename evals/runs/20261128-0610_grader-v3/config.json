@@ -1,0 +1,29 @@
+{
+  "label": "grader-v3",
+  "started": "2026-11-28T06:10:40",
+  "git_commit": "49b44c8",
+  "git_dirty": false,
+  "assistant_prompt_version": "88ea6d5e5e37",
+  "grader_prompt_version": "7d472dffda4b",
+  "testset_version": "bd3962ab550e",
+  "answer_model": "claude-opus-5-5",
+  "answer_effort": "low",
+  "answer_max_tokens": 16000,
+  "grader_model": "claude-opus-5-5",
+  "grader_effort": "medium",
+  "grader_max_tokens": 16000,
+  "levels": [
+    "simple",
+    "standard",
+    "detailed"
+  ],
+  "limit": null,
+  "n_cases": 45,
+  "n_verified_cases": 3,
+  "regrade_of": "20261127-2214_depends-on",
+  "regrade_git_commit": "74234fd",
+  "regrade_git_dirty": false,
+  "grader_batch": true,
+  "finished": "2026-11-28T06:12:17",
+  "duration_seconds": 96
+}

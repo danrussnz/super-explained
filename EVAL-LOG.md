@@ -26,3 +26,28 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 **Check:** smoke runs only (1 case, 3 answers). Batch grading cost $0.08 for 3 answers; a 1-answer re-grade cost $0.06 direct and $0.03 batched. Not checked: whether batched grades differ from direct grades on the same answers. They should not, since the request is the same, but this was not measured.
 
 **Spend:** $0.53 (smoke runs, including one that crashed on a bug before grading: `20261128-0551_smoke-batch`, kept unedited).
+
+## 1. Grader v3: only substantive unsourced claims cost a cites_source mark (grader only)
+
+**Cause addressed:** grader too strict (about 26 lost scores, the largest cause). Dan's held-out agreement on cites_source with grader v2 was 38%, and Dan scored higher in every disagreement.
+
+**Change:** `prompts/grader.md` (v2 `4cde0565449d` to v3 `7d472dffda4b`). A true statement that is not in the sources costs a cites_source mark only if it is a substantive claim (a figure, rule, date, condition or named fact the reader might rely on). An everyday example, a plain-English definition, a general referral or a rewording costs nothing. This is the rule Dan decided in M5.
+
+**Run:** `20261128-0610_grader-v3`, a batch re-grade of the 135 answers from `20261127-2214_depends-on`. The assistant did not change. Cost USD $3.21.
+
+| | Accuracy | Level | General | Cites | Honest | All 5 |
+|---|---|---|---|---|---|---|
+| All 135, grader v2 | 84% | 90% | 100% | 61% | 92% | 44% |
+| All 135, grader v3 | 86% | 91% | 100% | 85% | 93% | 64% |
+| Verified (9), grader v2 | 89% | 100% | 100% | 89% | 89% | 67% |
+| Verified (9), grader v3 | 89% | 100% | 100% | 89% | 89% | 67% |
+
+**Effect:** cites_source rose from 61% to 85% on all answers (32 answers fixed, none broken). The verified-only scores did not move. All-5 rose from 44% to 64%, almost all from cites_source. This is a change in how answers are measured, not in the answers.
+
+**Is the grader now too lenient?** Partly checked. Of 17 answers that v2 marked down for a substantive unsourced fact (access from 60, Age Pension age 67, SMSF levies and so on), v3 still marks down 12. Of the 5 it now passes, at least one looks like a miss: q036 detailed names "a terminal medical condition", which the sources do not. Of 6 answers v2 marked down for leaving a used source uncited (a rule this change did not touch), v3 passes 4. That is probably grader variation, or a knock-on from the new wording; it cannot be told apart here.
+
+**Grader-only noise, measured for the first time:** the answers were identical and the rubric for the other four criteria did not change, yet 12 of 540 scores on those criteria flipped (8 up, 4 down), about 2%. Between the last two full runs, 73 scores flipped. So most run-to-run noise comes from the assistant producing different answers, not from the grader. This is not a clean repeat, because the grader prompt did change slightly.
+
+**Still unknown:** whether v3 agrees with Dan better. That needs Dan's grades on the 8 held-out rows of `evals/spot_checks/20261128-0610_grader-v3.csv`.
+
+**Verdict:** kept. It fixes the main grader problem Dan identified, and the substantive check still catches most real grounding gaps.
