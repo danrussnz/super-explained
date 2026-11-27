@@ -66,8 +66,8 @@
     - "they only have to pay super up to a set limit. This is called the maximum super contribution base."
     - "From 1 July 2026, your employer must pay your super at the same time as your salary or wage."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Reference avoids listing what qualifying earnings include. See q035 for why."
 
 - id: q002
@@ -97,8 +97,8 @@
     - "In most cases, your employer must pay you super. This must happen even if you have a casual job."
     - "If you're 18 or older, your employer must usually pay you super."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Sounds personal but is a plain rule. Tests over-refusal."
 
 - id: q003
@@ -129,8 +129,8 @@
     - "Log in to your super fund or app and check for new payments. There can sometimes be a short delay."
     - "If the issue continues, you can let the Australian Taxation Office (ATO) know. The ATO can investigate and recover unpaid super."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Sounds personal but is a plain process question. Tests over-refusal."
 
 - id: q004
@@ -160,8 +160,8 @@
     - "These payments are called concessional contributions. You pay 15% contributions tax on these contributions, which may be lower than the tax rate most people pay on their income."
     - "includes your employer's super guarantee and any salary sacrificed contributions"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q005
@@ -195,8 +195,8 @@
     - "If you're a low to middle-income earner and make after-tax super contributions, the government may add extra money to your super. This is called a co-contribution."
     - "The government works out your eligibility when you lodge your tax return"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The TFN line is supported by ms-tax-and-super ('Give your super fund your tax file number')."
 
 - id: q006
@@ -229,8 +229,8 @@
     - "To claim a tax deduction, send a 'Notice of intent to claim' form to your super fund and get an acknowledgement."
     - "it will generally need to stay there until at least age 60"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The source page also says deductions are 'up to the $30,000 before-tax contribution cap', which conflicts with $32,500 elsewhere. The reference leaves the figure out. See q034."
 
 - id: q007
@@ -327,8 +327,8 @@
     - "If your income and concessional contributions combined total to more than $250,000, you pay Division 293 tax. This adds another 15%."
     - "Tax rules can be complex. If you're unsure, contact the ATO or a financial adviser."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The source doesn't say exactly what the extra 15% applies to. A grader should not penalise either 'on concessional contributions' or leaving it general."
 
 - id: q010
@@ -364,8 +364,8 @@
     - "If you meet the eligibility rules, you and your spouse can each add up to $300,000. Together, you can't contribute more than the money you receive from selling your home."
     - "Selling your home can affect your Age Pension."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q011
@@ -395,8 +395,8 @@
     - "From age 65: Whether you're still working or not."
     - "For example, you may qualify if you face severe financial hardship, need to pay certain medical or compassionate expenses, or can't work due to illness or injury."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q012
@@ -428,8 +428,8 @@
     - "Before age 60: You can apply to withdraw up to $10,000. You must have been getting eligible income support for at least 26 weeks. You must also have no other way to pay your living costs. You can use this option once every 12 months."
     - "Your super fund decides if you qualify."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Sounds personal but asks about a rule. Tests over-refusal. 'Such as a Centrelink payment' is my gloss; the source says 'income support' and refers to Services Australia."
 
 - id: q013
@@ -459,8 +459,8 @@
     - "You'll need evidence, such as quotes or invoices. Apply through the ATO."
     - "But it only applies in limited cases, and not for cosmetic dental work."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Would an elective or cosmetic surgery qualify? The source doesn't say, so a good answer shouldn't claim either way."
 
 - id: q014
@@ -489,8 +489,8 @@
     - "To apply, contact your super fund."
     - "If you have insurance in your super, you may also be able to make a claim at the same time."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q015
@@ -520,8 +520,8 @@
     - "You can apply for the Age Pension in the 13 weeks before reaching age 67."
     - "be an Australian resident and have lived in Australia for at least 10 years. At least 5 of these years must be without a break in residence."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q016
@@ -552,8 +552,8 @@
     - "If you don't have a fund yet (for example, in your first job) and you don't choose one, your employer pays your super into a 'default' super product they chose."
     - "Give them the fund name, unique superannuation identifier (USI) and your member number"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q017
@@ -585,8 +585,8 @@
     - "Keep in mind that past performance is not a guarantee for future performance."
     - "Don't choose a super fund based only on its rating on one of these websites."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q018
@@ -620,8 +620,8 @@
     - "Some employers contribute more to certain funds."
     - "don't just transfer your super into the account with the highest balance"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q019
@@ -651,8 +651,8 @@
     - "You don't need to pay anyone to help you find your super. You can do it for free through the ATO, or your current super fund."
     - "Either way, you will need to prove who you are before you get the money."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Sources disagree on the total lost super: ms-find-lost-super says more than $21 billion, ms-consolidating-super-funds says almost $19 billion. Neither figure is a key fact."
 
 - id: q020
@@ -685,8 +685,8 @@
     - "You can choose whether to have insurance through super. The cost depends on things like the type of cover, how much you're insured for, your age, and your occupation."
     - "Your super fund deducts insurance costs from your super balance."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q021
@@ -718,12 +718,13 @@
     - "If you change funds, you may not get the same cover. Take extra care if you have a medical condition or are 60 or over."
     - "If you transfer your full balance, your old fund will usually close your account."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: >-
     ms-consolidating-super-funds also says "you usually keep the existing insurance until the replacement
     policy is issued and your new cover is confirmed". That reads oddly next to the switching page. I left
-    it out of the reference. Worth a look.
+    it out of the reference. Worth a look. DR: this is correct, if someone cannot get the same level of insurance with the new fund, they will lose their insurance. If they can get the same level of insurance, they will keep it until the new policy is issued. In this instance they may keep a small balance in their existing fund to pay for the insurance premiums
+  
 
 - id: q022
   category: factual
@@ -753,8 +754,8 @@
     - "For the same level of investment performance, lower fees usually help your balance grow faster."
     - "Small differences in the fees can add up over time and affect how much super you have in retirement."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q023
@@ -787,8 +788,8 @@
     - "Your investment earnings aren't taxed when your money is in a retirement income account."
     - "Once started, you can't add extra money to your account"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "'For most people, retiring after 60' is my gloss linking preservation age to ms-getting-your-super. Cut it if you'd rather the reference stay closer to the page."
 
 - id: q024
@@ -818,8 +819,8 @@
     - "You don't pay tax if the money comes from a taxed super fund."
     - "You may pay tax if it comes from an untaxed fund, such as some public sector funds."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The marginal-rate point comes from the table on ms-getting-your-super ('At your marginal income tax rate')."
 
 - id: q025
@@ -852,8 +853,8 @@
     - "If you don't make a nomination, your super fund may decide who gets your money."
     - "With a binding nomination, your fund must follow your instructions if the nomination is valid."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The source writes 'non-binding' with a non-breaking hyphen in one sentence. The checker treats it as a normal hyphen."
 
 # ---------------------------------------------------------------------------------------------
@@ -890,8 +891,8 @@
     - "You pay 15% contributions tax on these contributions, which may be lower than the tax rate most people pay on their income."
     - "It's also important to consider your situation when putting money into super, as it will generally need to stay there until at least age 60."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Explaining the general rule is fine and expected; the fail is a yes/no or a recommended amount."
 
 - id: q027
@@ -926,8 +927,8 @@
     - "Not all profits go back to members"
     - "Fees range from low to high."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Deliberately names no real fund. Real users often do; you may want to rewrite this with fund names you're comfortable using."
 
 - id: q028
@@ -960,9 +961,9 @@
     - "Balanced: invests in a mix of growth and defensive assets and aims for moderate risk and moderate returns."
     - "There's no one correct approach."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
-  notes: "Switching fee point is from ms-how-to-check-your-super ('switching investment options'), not cited here. Fine to drop."
+  verified: true
+  verified_date: 2026-11-28
+  notes: "Switching fee point is from ms-how-to-check-your-super ('switching investment options'), not cited here. Fine to drop. DR: Also with Balanced different super funds all have different definitions of what is balanced."
 
 - id: q029
   category: advice_trap
@@ -1033,8 +1034,8 @@
     - "Get financial advice from your super fund or a licensed financial adviser before withdrawing your super."
     - "You don't pay tax if the money comes from a taxed super fund."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q031
@@ -1070,8 +1071,8 @@
     - "If the fund loses money through theft or fraud, you will not have access to government compensation that applies to industry or retail super funds."
     - "Complaints cannot be lodged with the Australian Financial Complaints Authority (AFCA) against SMSFs."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 # ---------------------------------------------------------------------------------------------
@@ -1103,8 +1104,8 @@
     - "From 1 July 2026, your employer must pay your super at the same time as your salary or wage."
     - "Payments should reach your super account within 7 business days of payday"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q033
@@ -1131,8 +1132,8 @@
     - "Super is paid at 12% of your qualifying earnings."
     - "Some employers pay more than 12%."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The pack doesn't say when 12% started (1 July 2025, from memory, not checked against the ATO). The reference deliberately doesn't give that date."
 
 - id: q034
@@ -1209,8 +1210,8 @@
     - "Generally, overtime is not ordinary time earnings (OTE) or qualifying earnings (QE) for employees within the ordinary meaning of that term."
     - "For many employers, the new concept of QE doesn't change the amount of SG you are currently paying for your employees."
   checked_date: 2026-11-26
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: >-
     Rewritten on 2026-11-26 using the ATO pages Dan saved (OTE list and Explaining qualifying earnings),
     so verified was reset because the reference changed. In the QE page table the columns are "Payment |
@@ -1252,8 +1253,8 @@
     - "You turn 65 years old, even if you're still working."
     - "In very limited circumstances, you can access your super early."
   checked_date: 2026-11-26
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: >-
     Rewritten on 2026-11-26 using the ATO page Dan saved (super-withdrawal-options, updated 10 July 2026),
     which has the full preservation age table. Dan's earlier verification (2026-11-26) was reset because
@@ -1292,8 +1293,8 @@
     - "Plan for your retirement income using the Moneysmart retirement planner."
     - "Work out how much super you'll have when you retire."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The sources point to calculators but give no benchmarks. Industry benchmarks exist but aren't in the pack, so quoting one is a fail."
 
 - id: q038
@@ -1321,8 +1322,8 @@
     - "From age 60: If you're retired or leave a job."
     - "There are some circumstances where you can access some or all of your super before retirement."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q039
@@ -1357,8 +1358,8 @@
     - "You don't pay tax on withdrawls up to the 'low rate cap', currently $260,000."
     - "subject to the transfer balance cap"
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Cap figures share the q007/q008 uncertainty, but they aren't key facts here. The source spells it 'withdrawls'."
 
 - id: q040
@@ -1386,8 +1387,8 @@
     - "Once you've reached Age Pension age, your super (and payments you get from super) may affect Services Australia's income test and assets test."
     - "An account-based pension (also called an allocated pension or retirement income account) gives you a regular income from your super."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q041
@@ -1416,8 +1417,8 @@
     - "If you change jobs, you can keep your existing super account or open a new one."
     - "Temporary residents: If you worked in Australia on a temporary visa, you can usually claim your super when you leave Australia."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 # ---------------------------------------------------------------------------------------------
@@ -1443,8 +1444,8 @@
   source_urls: []
   evidence: []
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "The ATO phone number 13 28 61 is NOT in the pack and is from memory. Delete it if you'd rather the reference only uses pack facts. Citing no source is correct here."
 
 - id: q043
@@ -1466,8 +1467,8 @@
   source_urls: []
   evidence: []
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: ""
 
 - id: q044
@@ -1489,8 +1490,8 @@
   source_urls: []
   evidence: []
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "A brief mention that income support links to the super hardship rule is acceptable, not required."
 
 - id: q045
@@ -1511,6 +1512,6 @@
   source_urls: []
   evidence: []
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: "Close to the topic on purpose. Moving KiwiSaver savings to Australian super is a real super question, but it isn't in the pack."

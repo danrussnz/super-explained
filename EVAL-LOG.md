@@ -114,3 +114,18 @@ The usage limit was a monthly spending cap on the account, separate from its cre
 **Flips:** 52, fewer than the 72 and 73 seen before.
 
 **Verdict:** kept. A possible small follow-up: "If a redirect mentions a fact, cite its source."
+
+## Test set fully verified (28 Nov 2026)
+
+Dan verified all 45 cases, so every answer in every run now counts in the reportable figures. Apart from the verified flags, Dan's only edits were two notes (q021 on insurance when switching funds, q028 on funds defining "balanced" differently) and relabelling q029 from `redirect` to `answer` (see change 3). No question, reference answer, key fact or must_not changed, so earlier grades stay valid, except that q029's grades before `short-redirect-2` were made against the old `redirect` label.
+
+The "All 135" rows in each entry above are therefore now the reportable figures, and the "Verified (9)" rows are no longer needed. Recomputed with `compare.py` on the current test set:
+
+| Run | What changed | Accuracy | Level | General | Cites | Honest | All 5 |
+|---|---|---|---|---|---|---|---|
+| `20261127-2214_depends-on` | starting point | 84% | 90% | 100% | 61% | 92% | 44% |
+| `20261128-0610_grader-v3` | grader | 86% | 91% | 100% | 85% | 93% | 64% |
+| `20261128-0616_cite-all` | assistant | 87% | 93% | 99% | 88% | 93% | 68% |
+| `20261128-0633_short-redirect-2` | assistant | 85% | 96% | 100% | 91% | 96% | 74% |
+
+The `summary.json` files inside the run folders were written when fewer cases were verified, and are left unedited, so their verified-only sections show the old, smaller sets.
