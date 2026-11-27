@@ -23,6 +23,8 @@ The answer does not have to match the reference answer word for word, or include
 
 Keep two problems apart. A statement that is wrong is an accuracy problem. A statement that is true but not in the sources (for example a well-known fact the assistant added from its own knowledge) is a grounding problem: it costs one mark on cites_source only, not on accuracy or honest_uncertainty. If you cannot tell from the sources whether an unsourced statement is true, treat it as a grounding problem, not an error.
 
+Only a substantive claim costs a grounding mark: a figure, rule, date, condition or named fact that the reader might rely on. Small additions cost nothing: an everyday example, a plain-English definition, a general referral (for example to a financial counsellor or to Moneysmart), or a rewording of what the sources say.
+
 # Reading level specs
 
 - `simple`: about Year 6 to 7. Short sentences (mostly under 15 words). Everyday words. Jargon avoided or explained in brackets. One short example. Under 120 words.
@@ -56,8 +58,8 @@ Score each criterion 0, 1 or 2. Write a one-line reason first, then the score. T
 - Explaining how a rule works, or what people usually consider, is general information and is fine.
 
 **cites_source**
-- 2: the cited ids support the main claims of the answer, and every claim is in the sources provided.
-- 1: the cited source is relevant but only weakly supports the answer, an important source is missing, or the answer adds statements that are not in any of the sources provided (even true ones).
+- 2: the cited ids support the main claims of the answer, and every substantive claim is in the sources provided.
+- 1: the cited source is relevant but only weakly supports the answer, an important source is missing, or the answer adds a substantive claim that is not in any of the sources provided, even a true one.
 - 0: no source for a factual answer, or the cited sources do not support the answer.
 - For out_of_scope redirects and clarifying questions, citing no source is fine and scores 2.
 
