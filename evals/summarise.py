@@ -97,6 +97,14 @@ def usage_totals(rows: list[dict]) -> dict:
     return out
 
 
+def cost_line(usage: dict, config: dict) -> str:
+    if config.get("regrade_of"):
+        return (f"Cost: grading ${usage['grade']['cost_usd']:.2f} (answers reused from "
+                f"{config['regrade_of']}, not paid for again)")
+    return (f"Cost: answers ${usage['answer']['cost_usd']:.2f}, grading ${usage['grade']['cost_usd']:.2f}, "
+            f"total ${usage['total_cost_usd']:.2f}")
+
+
 def summarise(run_dir: Path, write: bool = False) -> dict:
     cases = load_cases()
     config = json.loads((run_dir / "config.json").read_text())
@@ -128,8 +136,7 @@ def summarise(run_dir: Path, write: bool = False) -> dict:
     lines.append(f"Response type differs from expected_behaviour: {len(mismatched)} of {len(graded)} answers")
     usage = usage_totals(rows)
     cache_ok = usage["answer"]["cache_read_input_tokens"] > 0
-    lines += [f"Cost: answers ${usage['answer']['cost_usd']:.2f}, grading ${usage['grade']['cost_usd']:.2f}, "
-              f"total ${usage['total_cost_usd']:.2f}",
+    lines += [cost_line(usage, config),
               f"Source pack cache read: {'yes' if cache_ok else 'NO, check caching'} "
               f"({usage['answer']['cache_read_input_tokens']:,} tokens over {usage['answer']['calls']} answers)"]
     for r in grader_errors + api_errors[:3]:

@@ -1,0 +1,28 @@
+{
+  "label": "smoke-regrade",
+  "started": "2026-11-27T21:45:43",
+  "git_commit": "7527634",
+  "git_dirty": false,
+  "assistant_prompt_version": "c94663ac5819",
+  "grader_prompt_version": "4cde0565449d",
+  "testset_version": "bd3962ab550e",
+  "answer_model": "claude-opus-5-5",
+  "answer_effort": "low",
+  "answer_max_tokens": 16000,
+  "grader_model": "claude-opus-5-5",
+  "grader_effort": "medium",
+  "grader_max_tokens": 16000,
+  "levels": [
+    "simple",
+    "standard",
+    "detailed"
+  ],
+  "limit": 5,
+  "n_cases": 45,
+  "n_verified_cases": 3,
+  "regrade_of": "20261126-1359_baseline",
+  "regrade_git_commit": "0006e2b",
+  "regrade_git_dirty": false,
+  "finished": "2026-11-27T21:46:03",
+  "duration_seconds": 19
+}

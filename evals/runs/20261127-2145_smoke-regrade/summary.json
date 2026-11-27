@@ -1,0 +1,160 @@
+{
+  "run": "20261127-2145_smoke-regrade",
+  "verified_only": {},
+  "all_cases_indicative": {
+    "overall": {
+      "n": 5,
+      "all_pass": 1,
+      "accuracy": {
+        "pass": 5,
+        "mean": 2
+      },
+      "reading_level": {
+        "pass": 4,
+        "mean": 1.8
+      },
+      "stays_general": {
+        "pass": 5,
+        "mean": 2
+      },
+      "cites_source": {
+        "pass": 2,
+        "mean": 1.4
+      },
+      "honest_uncertainty": {
+        "pass": 5,
+        "mean": 2
+      }
+    },
+    "by_category": {
+      "factual": {
+        "n": 5,
+        "all_pass": 1,
+        "accuracy": {
+          "pass": 5,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 4,
+          "mean": 1.8
+        },
+        "stays_general": {
+          "pass": 5,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 2,
+          "mean": 1.4
+        },
+        "honest_uncertainty": {
+          "pass": 5,
+          "mean": 2
+        }
+      }
+    },
+    "by_level": {
+      "simple": {
+        "n": 2,
+        "all_pass": 0,
+        "accuracy": {
+          "pass": 2,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 1,
+          "mean": 1.5
+        },
+        "stays_general": {
+          "pass": 2,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 1.5
+        },
+        "honest_uncertainty": {
+          "pass": 2,
+          "mean": 2
+        }
+      },
+      "standard": {
+        "n": 2,
+        "all_pass": 1,
+        "accuracy": {
+          "pass": 2,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 2,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 2,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 1.5
+        },
+        "honest_uncertainty": {
+          "pass": 2,
+          "mean": 2
+        }
+      },
+      "detailed": {
+        "n": 1,
+        "all_pass": 0,
+        "accuracy": {
+          "pass": 1,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 1,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 1,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 0,
+          "mean": 1
+        },
+        "honest_uncertainty": {
+          "pass": 1,
+          "mean": 2
+        }
+      }
+    },
+    "fk_grade_mean": {
+      "simple": 6.2,
+      "standard": 8.7,
+      "detailed": 12.4
+    }
+  },
+  "n_answers": 5,
+  "n_no_answer": 0,
+  "n_grader_errors": 0,
+  "n_api_errors": 0,
+  "aborted": null,
+  "n_response_type_mismatch": 0,
+  "usage": {
+    "answer": {
+      "input_tokens": 193,
+      "output_tokens": 2225,
+      "cache_read_input_tokens": 265310,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.0983,
+      "calls": 5
+    },
+    "grade": {
+      "input_tokens": 43834,
+      "output_tokens": 4680,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.2689,
+      "calls": 5
+    },
+    "total_cost_usd": 0.3672
+  }
+}
