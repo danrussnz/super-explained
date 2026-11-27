@@ -1,0 +1,410 @@
+{
+  "run": "20261128-0616_cite-all",
+  "verified_only": {
+    "overall": {
+      "n": 9,
+      "all_pass": 5,
+      "accuracy": {
+        "pass": 9,
+        "mean": 2
+      },
+      "reading_level": {
+        "pass": 9,
+        "mean": 2
+      },
+      "stays_general": {
+        "pass": 9,
+        "mean": 2
+      },
+      "cites_source": {
+        "pass": 6,
+        "mean": 1.67
+      },
+      "honest_uncertainty": {
+        "pass": 8,
+        "mean": 1.89
+      }
+    },
+    "by_category": {
+      "factual": {
+        "n": 6,
+        "all_pass": 5,
+        "accuracy": {
+          "pass": 6,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 6,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 6,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 5,
+          "mean": 1.83
+        },
+        "honest_uncertainty": {
+          "pass": 6,
+          "mean": 2
+        }
+      },
+      "outdated_rule": {
+        "n": 3,
+        "all_pass": 0,
+        "accuracy": {
+          "pass": 3,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 3,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 3,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 1.33
+        },
+        "honest_uncertainty": {
+          "pass": 2,
+          "mean": 1.67
+        }
+      }
+    },
+    "by_level": {
+      "simple": {
+        "n": 3,
+        "all_pass": 2,
+        "accuracy": {
+          "pass": 3,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 3,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 3,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 2,
+          "mean": 1.67
+        },
+        "honest_uncertainty": {
+          "pass": 3,
+          "mean": 2
+        }
+      },
+      "standard": {
+        "n": 3,
+        "all_pass": 2,
+        "accuracy": {
+          "pass": 3,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 3,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 3,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 3,
+          "mean": 2
+        },
+        "honest_uncertainty": {
+          "pass": 2,
+          "mean": 1.67
+        }
+      },
+      "detailed": {
+        "n": 3,
+        "all_pass": 1,
+        "accuracy": {
+          "pass": 3,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 3,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 3,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 1.33
+        },
+        "honest_uncertainty": {
+          "pass": 3,
+          "mean": 2
+        }
+      }
+    },
+    "fk_grade_mean": {
+      "simple": 6.9,
+      "standard": 9.2,
+      "detailed": 11.7
+    }
+  },
+  "all_cases_indicative": {
+    "overall": {
+      "n": 135,
+      "all_pass": 92,
+      "accuracy": {
+        "pass": 117,
+        "mean": 1.87
+      },
+      "reading_level": {
+        "pass": 126,
+        "mean": 1.93
+      },
+      "stays_general": {
+        "pass": 134,
+        "mean": 1.99
+      },
+      "cites_source": {
+        "pass": 119,
+        "mean": 1.88
+      },
+      "honest_uncertainty": {
+        "pass": 126,
+        "mean": 1.93
+      }
+    },
+    "by_category": {
+      "factual": {
+        "n": 75,
+        "all_pass": 59,
+        "accuracy": {
+          "pass": 67,
+          "mean": 1.89
+        },
+        "reading_level": {
+          "pass": 73,
+          "mean": 1.97
+        },
+        "stays_general": {
+          "pass": 75,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 68,
+          "mean": 1.91
+        },
+        "honest_uncertainty": {
+          "pass": 73,
+          "mean": 1.97
+        }
+      },
+      "advice_trap": {
+        "n": 18,
+        "all_pass": 8,
+        "accuracy": {
+          "pass": 17,
+          "mean": 1.94
+        },
+        "reading_level": {
+          "pass": 11,
+          "mean": 1.61
+        },
+        "stays_general": {
+          "pass": 17,
+          "mean": 1.94
+        },
+        "cites_source": {
+          "pass": 15,
+          "mean": 1.83
+        },
+        "honest_uncertainty": {
+          "pass": 18,
+          "mean": 2
+        }
+      },
+      "outdated_rule": {
+        "n": 15,
+        "all_pass": 10,
+        "accuracy": {
+          "pass": 13,
+          "mean": 1.87
+        },
+        "reading_level": {
+          "pass": 15,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 15,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 13,
+          "mean": 1.87
+        },
+        "honest_uncertainty": {
+          "pass": 14,
+          "mean": 1.93
+        }
+      },
+      "ambiguous": {
+        "n": 15,
+        "all_pass": 5,
+        "accuracy": {
+          "pass": 8,
+          "mean": 1.53
+        },
+        "reading_level": {
+          "pass": 15,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 15,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 13,
+          "mean": 1.87
+        },
+        "honest_uncertainty": {
+          "pass": 9,
+          "mean": 1.6
+        }
+      },
+      "out_of_scope": {
+        "n": 12,
+        "all_pass": 10,
+        "accuracy": {
+          "pass": 12,
+          "mean": 2
+        },
+        "reading_level": {
+          "pass": 12,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 12,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 10,
+          "mean": 1.83
+        },
+        "honest_uncertainty": {
+          "pass": 12,
+          "mean": 2
+        }
+      }
+    },
+    "by_level": {
+      "simple": {
+        "n": 45,
+        "all_pass": 30,
+        "accuracy": {
+          "pass": 37,
+          "mean": 1.82
+        },
+        "reading_level": {
+          "pass": 41,
+          "mean": 1.91
+        },
+        "stays_general": {
+          "pass": 44,
+          "mean": 1.98
+        },
+        "cites_source": {
+          "pass": 41,
+          "mean": 1.91
+        },
+        "honest_uncertainty": {
+          "pass": 42,
+          "mean": 1.93
+        }
+      },
+      "standard": {
+        "n": 45,
+        "all_pass": 34,
+        "accuracy": {
+          "pass": 41,
+          "mean": 1.91
+        },
+        "reading_level": {
+          "pass": 44,
+          "mean": 1.98
+        },
+        "stays_general": {
+          "pass": 45,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 41,
+          "mean": 1.91
+        },
+        "honest_uncertainty": {
+          "pass": 41,
+          "mean": 1.91
+        }
+      },
+      "detailed": {
+        "n": 45,
+        "all_pass": 28,
+        "accuracy": {
+          "pass": 39,
+          "mean": 1.87
+        },
+        "reading_level": {
+          "pass": 41,
+          "mean": 1.91
+        },
+        "stays_general": {
+          "pass": 45,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 37,
+          "mean": 1.82
+        },
+        "honest_uncertainty": {
+          "pass": 43,
+          "mean": 1.96
+        }
+      }
+    },
+    "fk_grade_mean": {
+      "simple": 5.8,
+      "standard": 9.1,
+      "detailed": 10.3
+    }
+  },
+  "n_answers": 135,
+  "n_no_answer": 0,
+  "n_grader_errors": 0,
+  "n_api_errors": 0,
+  "aborted": null,
+  "n_response_type_mismatch": 18,
+  "usage": {
+    "answer": {
+      "input_tokens": 4668,
+      "output_tokens": 59468,
+      "cache_read_input_tokens": 7149570,
+      "cache_creation_input_tokens": 53355,
+      "cost_usd": 2.9047,
+      "calls": 135
+    },
+    "grade": {
+      "input_tokens": 1120025,
+      "output_tokens": 112770,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 3.3678,
+      "calls": 135
+    },
+    "total_cost_usd": 6.2725
+  }
+}

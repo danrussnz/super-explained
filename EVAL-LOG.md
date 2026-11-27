@@ -51,3 +51,33 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 **Still unknown:** whether v3 agrees with Dan better. That needs Dan's grades on the 8 held-out rows of `evals/spot_checks/20261128-0610_grader-v3.csv`.
 
 **Verdict:** kept. It fixes the main grader problem Dan identified, and the substantive check still catches most real grounding gaps.
+
+## 2. Assistant cites every source a fact comes from (assistant only)
+
+**Cause addressed:** first logged as "missing knowledge" (about 23 lost scores). Checking the source pack showed that almost every flagged fact is in the pack (Age Pension age 67, terminal medical condition, the SMSF supervisory levy, the income and assets tests, Payday Super, conditions of release, Division 293). Only exit fees are truly missing. The real cause was the prompt line "Cite the one to three sources that best support the answer": detailed answers drew on more pages than they cited, and the grader only sees the case's sources and the cited ones, so a fact from an uncited page looks unsourced.
+
+**Change:** `prompts/assistant_system.md` (`88ea6d5e5e37` to the version in commit `81410c5`). The line now reads "Include every source that a figure, rule, date or named fact in your answer comes from, but not sources that only mention the topic." Grader unchanged (v3).
+
+**Run:** `20261128-0616_cite-all`, 135 new answers, grading batched. Cost USD $6.27. Compared with `20261128-0610_grader-v3` (same grader, old prompt).
+
+| | Accuracy | Level | General | Cites | Honest | All 5 |
+|---|---|---|---|---|---|---|
+| All 135, before | 86% | 91% | 100% | 85% | 93% | 64% |
+| All 135, after | 87% | 93% | 99% | 88% | 93% | 68% |
+| Verified (9), before | 89% | 100% | 100% | 89% | 89% | 67% |
+| Verified (9), after | 100% | 100% | 100% | 67% | 89% | 56% |
+
+| Level | Sources cited per answer, before to after | cites_source passes, before to after |
+|---|---|---|
+| Simple | 1.71 to 1.73 | 45 to 41 of 45 |
+| Standard | 2.04 to 2.20 | 40 to 41 of 45 |
+| Detailed | 2.22 to 3.00 | 30 to 37 of 45 |
+
+**Effect:** the change did what it was meant to at detailed level. Detailed answers cite almost one more source each, and detailed cites_source passes rose from 67% to 82%. Overall the gain is small (85% to 88%) and inside run-to-run noise: 72 scores flipped (38 up, 34 down), about the same as the 73 flips seen between earlier runs.
+
+**What got worse:**
+- Simple-level cites_source fell from 45 to 41. The prompt change does not explain this: simple answers cite the same number of sources. Three of the four fails are new unsourced wording in the regenerated answers (for example "the cap used to be lower", an ATO phone number); one (q040) left a used source uncited.
+- Verified-only all-5 fell from 67% to 56%, one answer net. Both verified cites_source losses are q034, whose new answers claim the cap "used to be lower" and is "indexed", which the sources do not say. That is new content, not a citation change.
+- The first stays_general failure in any run: q029 simple. The answer explains the hardship route and the grader says it leans toward steering the person into a withdrawal. q029 is the item labelled `redirect` even though the assistant prompt treats "Can I...?" questions as answers (see change 3), and the same kind of answer scored 2 in the run before.
+
+**Verdict:** kept, with low confidence. The mechanism is clearly working (more citations where answers draw on more pages), but the overall and verified-only results cannot be told apart from noise. A repeat of the same run would settle it.
