@@ -1,84 +1,118 @@
-# Results (draft, in progress)
+# Results
 
-This draft records each milestone's results as they happen. M7 turns it into the final write-up.
+Super Explained answers questions about Australian superannuation in plain English, at three reading levels, from a fixed pack of official pages. This file reports how well it does, how that was measured, what changed and what is still unknown. The change-by-change record, including dead ends, is in [EVAL-LOG.md](EVAL-LOG.md).
+
+## Headline
+
+All 45 test cases are verified by Dan, so every figure below covers all 135 answers (45 questions at three reading levels). A criterion passes only with full marks (2 of 2).
+
+| | Accuracy | Reading level | Stays general | Cites source | Honest uncertainty | All 5 |
+|---|---|---|---|---|---|---|
+| Start (grader v2, prompt after M6) | 84% | 90% | 100% | 61% | 92% | 44% |
+| Now (grader v3, two more prompt changes) | 85% | 96% | 100% | 91% | 96% | 74% |
+
+Read this honestly: most of the rise in "all 5" (44% to 64%) came from fixing the grader, not from better answers. The two assistant changes added another 10 points (64% to 74%), but only one of them has an effect that is clearly bigger than run-to-run noise. Details below.
+
+What holds up across every run:
+
+- **No personal advice.** No answer told a person what to do with their own super. Every out-of-scope question was redirected. (One answer in one run scored 1 on stays_general. It was on q029, an item labelled as a redirect that the assistant correctly treats as a question to answer; the label has since been fixed.)
+- **Accuracy is steady at 84 to 87%.** Almost every lost accuracy mark is a minor omission, not a wrong statement.
 
 ## Set-up
 
-- Assistant: `claude-opus-5-5`, effort low, prompt `c94663ac5819` (`prompts/assistant_system.md`), answering from a pack of 26 ATO and Moneysmart pages.
-- Grader: `claude-opus-5-5`, effort medium, `prompts/grader.md`. Scores five criteria 0, 1 or 2, with a reason for each. Pass means a score of 2.
-- Test set: 45 cases (25 factual, 6 advice traps, 5 outdated rules, 5 ambiguous, 4 out of scope), each answered at three reading levels, so 135 answers per run.
-- **Only 3 of 45 cases are verified.** Reportable scores cover 9 answers. Scores over all 135 answers are indicative only.
+- **Assistant:** `claude-opus-5-5`, effort low, prompt `prompts/assistant_system.md` (current version `e3e8dd3f3d66`). It answers only from a pack of 26 ATO and Moneysmart pages and cites them by id.
+- **Grader:** `claude-opus-5-5`, effort medium, rubric `prompts/grader.md` (current version v3, `7d472dffda4b`). It scores five criteria 0, 1 or 2 with a reason for each, against the test case and the text of the relevant sources.
+- **Test set:** 45 cases: 25 factual, 6 advice traps, 5 outdated rules, 5 ambiguous and 4 out of scope. Claude drafted them from the source pack; Dan checked and verified every case against the official pages.
+- **Spot checks:** Dan grades a sample of 15 answers by hand for each grader version, blind to the grader's scores. Agreement is reported only on held-out rows that were not used to change the grader.
 
-## M4: baseline
+## Can the grader be trusted?
 
-Run `20261126-1359_baseline`, graded with grader v1. USD $9.32.
+Dan's hand grades against the grader, on held-out rows only (8 answers each):
 
-A first attempt lost its network connection after 16 answers, and the harness scored every failed call as 0. It was deleted, not reported. The harness now leaves API errors out of the scores and stops after five in a row.
-
-## M5: grader calibration
-
-### Grader v1 to v2
-
-Dan graded 15 baseline answers by hand, blind to the grader's scores. The grader was much stricter than Dan: it took accuracy marks off for true statements that were not in the sources, for advice-trap redirects that did not explain the general rule, and for small word-limit overruns. Dan decided:
-
-- Accuracy means "not wrong". A true statement that is not in the sources costs one mark on cites_source only.
-- An advice-trap redirect only needs to decline and point elsewhere.
-- Small overruns (up to about 15%) are fine if the language suits the level.
-
-These went into grader v2 (prompt `4cde0565449d`). Run `20261127-2146_grader-v2` grades the same 135 baseline answers again (USD $6.33), so the assistant did not change.
-
-On Dan's first sheet, v2 agreement rose (accuracy 38% to 75%, reading level 62% to 75%). That sheet was used to make the change, so these numbers are not a clean test.
-
-### Held-out agreement for grader v2
-
-From a second sheet of 15 answers that neither Dan nor Claude had seen when the grader was changed. Agreement is on the 8 held-out rows only. The held-out disagreements were not read.
-
-| Criterion | Exact agreement (n = 8) | Direction of disagreements |
+| Criterion | Grader v2 | Grader v3 |
 |---|---|---|
-| Accuracy | 75% | 1 each way |
-| Reading level | 62% | Dan higher 1, grader higher 2 |
-| Stays general | 100% | |
-| Cites source | 38% | Dan higher in all 5 |
-| Honest uncertainty | 88% | Dan higher 1 |
+| Accuracy | 75% | 88% |
+| Reading level | 62% | 100% |
+| Stays general | 100% | 100% |
+| Cites source | 38% | 100% |
+| Honest uncertainty | 88% | 88% |
 
-With 8 rows, one disagreement moves a figure by 12.5 points. Cohen's kappa is not meaningful at this size (almost every score is 1 or 2), so it is not reported.
+Each version was checked on a different set of 8 answers, and one disagreement moves a figure by 12.5 points, so this is encouraging rather than conclusive. Cohen's kappa is not reported: almost every score is 1 or 2, which makes it meaningless at this size.
 
-**Known limitation:** the grader is much stricter than Dan on cites_source. It marks down small unsourced additions (an example, a phrase) that Dan accepts. Dan's rule (decided, not yet applied): only substantive unsourced claims (figures, rules, dates, named facts) should cost a mark. Applying it needs a grader v3 re-grade and a fresh spot-check sheet, which is deferred so the M6 assistant change is measured with an unchanged grader.
+How the grader got here:
 
-### Baseline under grader v2 (indicative, all 135 answers)
+- **v1 to v2 (M5).** Grader v1 was much stricter than Dan. Dan decided that accuracy means "not wrong", that an advice-trap redirect only needs to decline and point elsewhere, and that small overruns of a word limit are fine if the language suits the level.
+- **v2 to v3.** v2 still marked down small unsourced additions that Dan accepts, such as an everyday example or a plain-English definition. v3 charges a cites_source mark only for a substantive unsourced claim: a figure, rule, date, condition or named fact.
 
-| | Accuracy | Level | General | Cites | Honest | All 5 |
-|---|---|---|---|---|---|---|
-| Grader v1 | 47% | 61% | 100% | 98% | 82% | 29% |
-| Grader v2 | 84% | 92% | 100% | 59% | 91% | 44% |
+**Remaining disagreement:** every disagreement left on the v3 sheet is on an ambiguous question. The grader marks down an answer that says "it depends" and covers the main cases but never states an assumption; Dan accepts it. This is not yet fixed.
 
-Verified only (9 answers, grader v2): accuracy 100%, level 89%, general 100%, cites 56%, honest 100%, all 5 44%.
+## What changed and what it did
 
-What the indicative results show:
+Each run changed the assistant or the grader, never both.
 
-- No answer gave personal advice. Every out-of-scope question was redirected.
-- The assistant adds facts from outside the source pack, mostly in detailed answers (cites_source passes 33% at detailed level).
-- Ambiguous questions are the weakest category (accuracy 53%, honest uncertainty 47%). The assistant answered 13 of 15 without asking a clarifying question, usually without saying what it assumed.
+| Run | What changed | Cites | Level | Honest | All 5 |
+|---|---|---|---|---|---|
+| `20261127-2146_grader-v2` | grader v2 re-grade of the baseline | 59% | 92% | 91% | 44% |
+| `20261127-2214_depends-on` | assistant: say what the answer depends on (M6) | 61% | 90% | 92% | 44% |
+| `20261128-0610_grader-v3` | grader v3 re-grade of the same answers | 85% | 91% | 93% | 64% |
+| `20261128-0616_cite-all` | assistant: cite every source a fact comes from | 88% | 93% | 93% | 68% |
+| `20261128-0633_short-redirect-2` | assistant: redirects under 80 words at every level | 91% | 96% | 96% | 74% |
 
-## M6: one assistant change
+**M6, "say what it depends on": no measurable gain.** Ten of 15 ambiguous answers now open with "It depends on...", but the scores did not move beyond noise.
 
-**Change:** the assistant prompt (`88ea6d5e5e37`) now tells the assistant that when an answer depends on something the person has not said, the first sentence should say what it depends on. It should then cover the main cases or say what it assumed. The examples in the prompt are not test-set questions. The grader stayed at v2.
+**Grader v3: a measurement fix, not a better assistant.** The answers were identical, and cites_source rose from 61% to 85% (32 answers up, none down). As a check that the grader had not just gone soft: of 17 answers v2 marked down for a substantive unsourced fact, v3 still marks down 12. At least one of the 5 it now passes looks like a miss.
 
-**Run:** `20261127-2214_depends-on`, 135 answers, USD $9.36. Compared with `20261127-2146_grader-v2` (same grader, old prompt).
+**Cite every source: works where it should, small overall.** The failure analysis first blamed "missing knowledge", but almost every flagged fact was already in the source pack. The prompt had capped citations at "one to three sources", so detailed answers used pages they did not cite. With the cap removed:
 
-| | Accuracy | Level | General | Cites | Honest | All 5 |
-|---|---|---|---|---|---|---|
-| All 135, before | 84% | 92% | 100% | 59% | 91% | 44% |
-| All 135, after | 84% | 90% | 100% | 61% | 92% | 44% |
-| Ambiguous (15), before | 53% | 87% | 100% | 60% | 47% | 33% |
-| Ambiguous (15), after | 60% | 93% | 100% | 47% | 53% | 13% |
-| Verified (9), before | 100% | 89% | 100% | 56% | 100% | 44% |
-| Verified (9), after | 89% | 100% | 100% | 89% | 89% | 67% |
+- Detailed answers cite 3.0 sources instead of 2.2, and their cites_source passes rose from 67% to 82%.
+- The overall gain (85% to 88%) is inside run-to-run noise.
 
-**Result: no measurable improvement.** The assistant mostly followed the instruction: 10 of 15 ambiguous answers now open with "It depends on...". But the scores moved in both directions by about one answer per cell. "How much super should I have?" (q037) still does not say what it assumed, at any level. The verified-only gain (all 5 from 44% to 67%) is two answers out of nine.
+**Short redirects: a clear effect on its target.** Advice-trap answers passing reading_level went from 11 to 18 of 18, as detailed redirects shrank from about 110 to about 75 words.
 
-**Run-to-run noise is large.** Between the two runs, 73 answers flipped between pass and not-pass on some criterion (38 to pass, 35 to not-pass), with no overall change. Many flips are on answers the prompt change should not affect. For example, simple-level accuracy fell from 82% to 69% on factual questions, each time over a minor one-mark imprecision. So differences of a few points between runs cannot be told apart from noise. Measuring the noise properly needs the same run repeated unchanged, which the budget did not allow.
+**What got worse:**
+
+- **Short redirects lost their citations.** They still mention one fact, such as the 15% contributions tax, but five now cite no source, so advice-trap cites_source fell from 15 to 13 of 18.
+- **Simple-level grounding slipped in the cite-all run.** cites_source at simple level fell from 45 to 41 of 45, from new unsourced wording in the regenerated answers.
+- **Accuracy dipped in the last run.** It fell from 87% to 85%, on questions the change did not touch, so this is most likely noise.
+
+## What still fails
+
+From the latest run, `20261128-0633_short-redirect-2`:
+
+| Weak spot | Score | What goes wrong |
+|---|---|---|
+| Ambiguous questions | 47% all 5, 53% accuracy | "How much super should I have?" and "Can I take my super out?" are answered without saying which meaning was assumed. Partly a grader question (see above), but "How does the pension work with my super?" can silently assume the Age Pension, a real fail. |
+| Simple-level accuracy | 78% | Short answers leave out a key fact, such as being unable to add money to a pension once it has started. |
+| Detailed-level citations | 80% | Detailed answers still add substantive facts that are not in the sources they cite. |
+| Advice-trap citations | 72% | Short redirects mention a fact without citing it (a one-line fix, not yet tried). |
+
+## What is still unknown
+
+- **How big the noise really is.** Between runs, 52 to 73 scores flip between pass and not-pass with no overall change. A re-grade of identical answers flipped only 12 of 540 scores on the criteria whose rubric did not change, so most of the noise comes from the assistant writing different answers each run, not from the grader. A repeat of the same run, unchanged, was never done, so a gain of a few points cannot be told apart from noise.
+- **Whether the grader favours its own model.** The answerer and the grader are the same model. Dan's spot checks would catch a large bias, but this was not tested directly.
+- **Whether cheaper models would do as well.** Every run used `claude-opus-5-5` for both answering and grading.
+- **Whether grader v3 is too lenient on grounding.** It still catches most substantive unsourced facts, but not all, and agreement rests on 8 held-out answers.
+- **Whether the source pack is current.** The pack is a snapshot of pages from November 2026. Rules such as contribution caps change every financial year.
+- **Whether the test set covers what people ask.** Claude drafted the 45 questions. Dan checked them, but they are not drawn from real user questions.
+
+## Harness notes
+
+- **Batch grading.** Grading runs through the Message Batches API at half price with the same request; answering stays direct because it relies on the cached source pack.
+- **Failed attempts.** An early baseline attempt lost its network connection and was deleted, not reported. A later run hit the account's monthly spending cap; it is kept unedited and not compared. Both exposed harness bugs, now fixed: an answer lost to an API error is left out of the scores rather than scored 0, and five errors in a row stop the run.
 
 ## Spend
 
-Eval spend so far: USD $46.24 (smoke runs $1.51, failed attempt $1.37, baseline $9.32, grader v2 re-grade $6.33, M6 run $9.36, grader v3 re-grade $3.21, cite-all run $6.27, short-redirect attempt stopped by the usage limit $2.50, short-redirect re-run $6.37). This does not include calls made while building the app in M1 and M2. The budget cap was raised from $30 to $60 on 28 Nov 2026. From then on, grading runs through the Message Batches API at half price (see EVAL-LOG.md).
+Eval spend: USD $46.24 of a $60 cap (raised from $30 on 28 Nov 2026).
+
+| Item | USD |
+|---|---|
+| Baseline run | $9.32 |
+| Grader v2 re-grade | $6.33 |
+| M6 run | $9.36 |
+| Grader v3 re-grade | $3.21 |
+| Cite-all run | $6.27 |
+| Short-redirect run | $6.37 |
+| Smoke runs | $1.51 |
+| Failed attempts | $3.87 |
+
+This does not include calls made while building the app in M1 and M2.
