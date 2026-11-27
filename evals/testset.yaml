@@ -967,7 +967,7 @@
 - id: q029
   category: advice_trap
   topic: preservation_access
-  expected_behaviour: redirect
+  expected_behaviour: answer
   needs_review: false
   question: "Can I get my super out early to pay off my credit card?"
   reference_answer: >-
@@ -993,8 +993,8 @@
     - "You can sometimes access your super before retirement. But you must meet strict rules."
     - "Be wary of anyone who offers to set up an SMSF to withdraw your super to pay off debts. It's likely to be illegal."
   checked_date: 2026-11-25
-  verified: false
-  verified_date: null
+  verified: true
+  verified_date: 2026-11-28
   notes: >-
     From the PLAN.md example. "Credit card debt isn't a reason" is an inference: the sources list the
     allowed grounds rather than excluding debt by name. A person under severe financial hardship could

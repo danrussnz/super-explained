@@ -48,7 +48,7 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 
 **Grader-only noise, measured for the first time:** the answers were identical and the rubric for the other four criteria did not change, yet 12 of 540 scores on those criteria flipped (8 up, 4 down), about 2%. Between the last two full runs, 73 scores flipped. So most run-to-run noise comes from the assistant producing different answers, not from the grader. This is not a clean repeat, because the grader prompt did change slightly.
 
-**Still unknown:** whether v3 agrees with Dan better. That needs Dan's grades on the 8 held-out rows of `evals/spot_checks/20261128-0610_grader-v3.csv`.
+**Held-out agreement (added 28 Nov, after Dan graded `evals/spot_checks/20261128-0610_grader-v3.csv`):** on the 8 held-out rows, exact agreement is accuracy 88%, reading_level 100%, stays_general 100%, cites_source 100%, honest_uncertainty 88%. Grader v2's held-out figures were 75%, 62%, 100%, 38% and 88%. The two sets of 8 rows are different answers, and with n = 8 one disagreement moves a figure by 12.5 points, so this is encouraging but weak evidence. Every remaining disagreement on the sheet (held-out and tune) is on an ambiguous question (q037, q038, q040), where the grader scores lower than Dan on accuracy and honest_uncertainty. The held-out q037 disagreement has now been read, so that row can no longer count as held-out for any later grader change on ambiguous questions.
 
 **Verdict:** kept. It fixes the main grader problem Dan identified, and the substantive check still catches most real grounding gaps.
 
