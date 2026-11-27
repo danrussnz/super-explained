@@ -63,7 +63,9 @@ def run_config(label: str, cases: list[dict], limit: int | None) -> dict:
 
 # Errors that come from the network or the API service, not from the model. An answer that
 # hits one was never produced, so it is left out of the scores rather than scored 0.
-API_ERRORS = (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError)
+# APIStatusError covers every HTTP error, including a 400 for reaching the account's usage
+# limit. The model's own failures (refusal, cut-off, bad JSON) arrive as normal responses.
+API_ERRORS = (anthropic.APIConnectionError, anthropic.APIStatusError)
 MAX_API_ERRORS_IN_A_ROW = 5
 
 

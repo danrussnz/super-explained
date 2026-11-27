@@ -81,3 +81,15 @@ Only 3 of 45 cases are verified, so verified-only scores rest on 9 answers. Run-
 - The first stays_general failure in any run: q029 simple. The answer explains the hardship route and the grader says it leans toward steering the person into a withdrawal. q029 is the item labelled `redirect` even though the assistant prompt treats "Can I...?" questions as answers (see change 3), and the same kind of answer scored 2 in the run before.
 
 **Verdict:** kept, with low confidence. The mechanism is clearly working (more citations where answers draw on more pages), but the overall and verified-only results cannot be told apart from noise. A repeat of the same run would settle it.
+
+## 3. Redirects stay under 80 words at every level (assistant only): not yet measured
+
+**Cause addressed:** prompt wording. Advice-trap redirects ran past the 80-word guide, mostly at detailed level (about 110 words), costing 6 reading_level marks in `cite-all`. Dan's rule is that an advice-trap redirect only needs to decline and point elsewhere.
+
+**Change:** `prompts/assistant_system.md` (commit `a8d4f13`). "For redirects and clarifying questions, keep it short (under 80 words) and still match the reading level" became "For redirects and clarifying questions, keep it under 80 words at every level, including detailed. A redirect names the topic in a sentence; it does not explain the rule."
+
+**First attempt failed:** run `20261128-0625_short-redirect` hit the account's API usage limit ("You will regain access on 2026-12-01 at 00:00 UTC"). 114 answers were produced; 21 answer calls were refused, and the grading batch was never created. The run is invalid and not compared. Its folder is kept unedited. Cost USD $2.50 (answers only).
+
+**Harness bug found:** the 21 refused calls were recorded as assistant failures (scored 0 on every criterion) instead of API errors, because a 400 error was not counted as an API error. Fixed in `run_eval.py`: every HTTP error from the API now counts as an API error, is left out of the scores, and stops the run after five in a row. No earlier run was affected, because none had a 400 error.
+
+**Next:** re-run with a new label once API access is back.
