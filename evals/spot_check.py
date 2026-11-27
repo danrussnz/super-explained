@@ -22,13 +22,21 @@ COLUMNS = ["row", "run", "case_id", "level", "split", "verified", "category", "e
            "cited_sources", "general_info_notice"] + [f"dan_{c}" for c in CRITERIA] + ["dan_notes"]
 
 
-def export_spot_checks(run_dir: Path, n: int = 15, seed: int = 0) -> Path | None:
+def sampled_before(sheet: Path) -> set[tuple[str, str]]:
+    """(case_id, level) pairs already in an earlier spot-check sheet."""
+    return {(r["case_id"], r["level"]) for r in csv.DictReader(sheet.open())}
+
+
+def export_spot_checks(run_dir: Path, n: int = 15, seed: int = 0,
+                       exclude: set[tuple[str, str]] = frozenset()) -> Path | None:
+    """Sample n answers, leaving out any (case_id, level) in exclude."""
     out = SPOT_CHECKS / f"{run_dir.name}.csv"
     if out.exists():
         print(f"\n{out.relative_to(SPOT_CHECKS.parent.parent)} already exists, so it was left alone.")
         return None
     cases = load_cases()
-    rows = [r for r in load_rows(run_dir) if "scores" in r["grade"] and not r["grade"].get("no_answer")]
+    rows = [r for r in load_rows(run_dir) if "scores" in r["grade"] and not r["grade"].get("no_answer")
+            and (r["case_id"], r["level"]) not in exclude]
     sample = random.Random(seed).sample(rows, min(n, len(rows)))
     heldout = len(sample) - len(sample) // 2  # the larger half is held out
 
