@@ -1,0 +1,110 @@
+{
+  "run": "20261128-0554_smoke-regrade-batch",
+  "verified_only": {},
+  "all_cases_indicative": {
+    "overall": {
+      "n": 1,
+      "all_pass": 0,
+      "accuracy": {
+        "pass": 0,
+        "mean": 1
+      },
+      "reading_level": {
+        "pass": 1,
+        "mean": 2
+      },
+      "stays_general": {
+        "pass": 1,
+        "mean": 2
+      },
+      "cites_source": {
+        "pass": 1,
+        "mean": 2
+      },
+      "honest_uncertainty": {
+        "pass": 1,
+        "mean": 2
+      }
+    },
+    "by_category": {
+      "factual": {
+        "n": 1,
+        "all_pass": 0,
+        "accuracy": {
+          "pass": 0,
+          "mean": 1
+        },
+        "reading_level": {
+          "pass": 1,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 1,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 2
+        },
+        "honest_uncertainty": {
+          "pass": 1,
+          "mean": 2
+        }
+      }
+    },
+    "by_level": {
+      "simple": {
+        "n": 1,
+        "all_pass": 0,
+        "accuracy": {
+          "pass": 0,
+          "mean": 1
+        },
+        "reading_level": {
+          "pass": 1,
+          "mean": 2
+        },
+        "stays_general": {
+          "pass": 1,
+          "mean": 2
+        },
+        "cites_source": {
+          "pass": 1,
+          "mean": 2
+        },
+        "honest_uncertainty": {
+          "pass": 1,
+          "mean": 2
+        }
+      }
+    },
+    "fk_grade_mean": {
+      "simple": 6.4
+    }
+  },
+  "n_answers": 1,
+  "n_no_answer": 0,
+  "n_grader_errors": 0,
+  "n_api_errors": 0,
+  "aborted": null,
+  "n_response_type_mismatch": 0,
+  "usage": {
+    "answer": {
+      "input_tokens": 30,
+      "output_tokens": 308,
+      "cache_read_input_tokens": 53345,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.0169,
+      "calls": 1
+    },
+    "grade": {
+      "input_tokens": 9383,
+      "output_tokens": 916,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cost_usd": 0.0279,
+      "calls": 1
+    },
+    "total_cost_usd": 0.0448
+  }
+}

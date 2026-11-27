@@ -48,7 +48,7 @@ Out of scope for v1: the lump-sum comparison calculator, audio, accounts, user d
 
 \- Written from scratch. No code, content, branding or data from my former employer.
 
-\- Simple stack, runs locally with one command, cheap to run. Budget cap USD $30 total.
+\- Simple stack, runs locally with one command, cheap to run. Budget cap USD $60 total (raised from $30 on 28 Nov 2026).
 
 \- API key only in .env, never committed.
 

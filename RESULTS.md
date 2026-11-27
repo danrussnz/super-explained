@@ -81,4 +81,4 @@ What the indicative results show:
 
 ## Spend
 
-Eval spend so far: USD $27.36 (smoke runs $0.98, failed attempt $1.37, baseline $9.32, grader v2 re-grade $6.33, M6 run $9.36). This does not include calls made while building the app in M1 and M2.
+Eval spend so far: USD $27.89 (smoke runs $1.51, failed attempt $1.37, baseline $9.32, grader v2 re-grade $6.33, M6 run $9.36). This does not include calls made while building the app in M1 and M2. The budget cap was raised from $30 to $60 on 28 Nov 2026. From then on, grading runs through the Message Batches API at half price (see EVAL-LOG.md).

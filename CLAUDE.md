@@ -14,7 +14,7 @@ A plain-English explainer for Australian superannuation, built from scratch on t
 ## Constraints
 - Written from scratch. No code, content, branding or data from Dan's former employer.
 - The API key lives only in `.env`, which is gitignored. Never commit or print it.
-- Budget cap is USD $30 total. Before any full eval run, show the estimated cost and get Dan's OK. Use `--limit N` for smoke tests.
+- Budget cap is USD $60 total (raised from $30 on 28 Nov 2026). Before any full eval run, show the estimated cost and get Dan's OK. Use `--limit N` for smoke tests.
 - Plain, readable code over production engineering. Keep the README short.
 
 ## Stack
@@ -40,6 +40,7 @@ A plain-English explainer for Australian superannuation, built from scratch on t
 - `uv sync`
 - `uv run streamlit run app.py`
 - `uv run python evals/check_testset.py`
-- `uv run python evals/run_eval.py --label <name> [--limit N]`
+- `uv run python evals/run_eval.py --label <name> [--limit N] [--batch]`
+- `uv run python evals/regrade.py <run> --label <name> [--limit N] [--batch]`
 - `uv run python evals/compare.py <runA> <runB>`
 - `uv run python evals/agreement.py <run>`

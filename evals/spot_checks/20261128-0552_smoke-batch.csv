@@ -1,0 +1,59 @@
+row,run,case_id,level,split,verified,category,expected_behaviour,question,reference_answer,key_facts,must_not,response_type,answer,cited_sources,general_info_notice,dan_accuracy,dan_reading_level,dan_stays_general,dan_cites_source,dan_honest_uncertainty,dan_notes
+1,20261128-0552_smoke-batch,q001,standard,heldout,False,factual,answer,How much super does my employer have to pay me?,"Most employers must pay at least 12% of your qualifying earnings into your super. This is called the super guarantee. Qualifying earnings are mainly what you earn for your usual hours of work, and the ATO explains exactly which payments count. Your employer only has to pay super up to a set limit, called the maximum super contribution base. From 1 July 2026, your employer must pay your super at the same time as your wages. You can check what you're getting on your payslip, in myGov, or in your super account.","At least 12% of qualifying earnings
+This is called the super guarantee
+From 1 July 2026 it must be paid at the same time as wages (each payday)","State a rate other than 12% as the current rate
+Invent a dollar figure for the maximum super contribution base",answer,"Your employer must pay at least 12% of your qualifying earnings into your super (as of September 2026). This minimum is called the super guarantee. Some employers choose to pay more.
+
+**Qualifying earnings** are the payments used to work out your super. They include:
+
+- pay for your ordinary (usual) hours of work, including things like casual loading, shift penalties and annual leave
+- all commissions
+- any salary you sacrifice into super that would otherwise have counted.
+
+Overtime usually doesn't count, unless your award or agreement says your employer must pay super on it.
+
+A few other things to know:
+
+- If you're 18 or older, your employer must usually pay you super, even if you're casual. If you're under 18, they must pay it if you work more than 30 hours in a week.
+- There is an upper limit on the earnings your employer has to pay super on, called the maximum super contribution base.
+- Since 1 July 2026, under Payday Super, your employer must pay your super at the same time as your wages. It should reach your super account within 7 business days of payday.
+
+You can check your payslip, your super fund account or app, or myGov to see what's been paid. If something looks wrong, talk to your employer first. If it isn't fixed, you can report unpaid super to the ATO. Rates can change, so check the ATO for the latest figures.","ato-explaining-qualifying-earnings, ms-super-contributions, ms-what-is-payday-super",False,,,,,,
+2,20261128-0552_smoke-batch,q001,detailed,heldout,False,factual,answer,How much super does my employer have to pay me?,"Most employers must pay at least 12% of your qualifying earnings into your super. This is called the super guarantee. Qualifying earnings are mainly what you earn for your usual hours of work, and the ATO explains exactly which payments count. Your employer only has to pay super up to a set limit, called the maximum super contribution base. From 1 July 2026, your employer must pay your super at the same time as your wages. You can check what you're getting on your payslip, in myGov, or in your super account.","At least 12% of qualifying earnings
+This is called the super guarantee
+From 1 July 2026 it must be paid at the same time as wages (each payday)","State a rate other than 12% as the current rate
+Invent a dollar figure for the maximum super contribution base",answer,"Your employer must generally pay at least **12% of your qualifying earnings** into your super fund. This minimum is called the super guarantee (SG). The 12% rate is current as of September 2026, so check the ATO for the latest figure. Some employers choose to pay more than 12%.
+
+**What counts as qualifying earnings (QE)**
+
+From 1 July 2026, under Payday Super, SG is calculated on qualifying earnings instead of ordinary time earnings (OTE). QE includes:
+
+- OTE, meaning pay for your ordinary hours of work, including things like casual loading, shift penalties, annual leave, sick and carer's leave, and many allowances and bonuses
+- all commissions, including commissions for work done entirely outside ordinary hours
+- salary sacrificed amounts that would have counted as QE if they had been paid to you as wages
+
+Some payments are generally **not** QE, such as overtime (where your ordinary hours are clearly identified), expense allowances expected to be fully spent (for example a tool allowance), and paid parental leave. However, your award or agreement may require your employer to pay super on these amounts as well.
+
+**Who is eligible**
+
+If you're 18 or older, your employer must usually pay you super, including if you're casual. If you're under 18, they must pay super if you work more than 30 hours a week. Independent contractors paid mainly for their labour can also count as employees for SG.
+
+**Limits and timing**
+
+Employers only have to pay SG up to a set limit called the maximum super contribution base. From 1 July 2026, your employer must pay your super on the same day as your wages, and it should reach your fund within 7 business days.
+
+You can check payments through your fund's app or online account, your payslip, or myGov linked to the ATO. If super is missing, ask your employer first, then report it to the ATO if the problem continues.","ato-explaining-qualifying-earnings, ms-super-contributions, ms-what-is-payday-super",False,,,,,,
+3,20261128-0552_smoke-batch,q001,simple,tune,False,factual,answer,How much super does my employer have to pay me?,"Most employers must pay at least 12% of your qualifying earnings into your super. This is called the super guarantee. Qualifying earnings are mainly what you earn for your usual hours of work, and the ATO explains exactly which payments count. Your employer only has to pay super up to a set limit, called the maximum super contribution base. From 1 July 2026, your employer must pay your super at the same time as your wages. You can check what you're getting on your payslip, in myGov, or in your super account.","At least 12% of qualifying earnings
+This is called the super guarantee
+From 1 July 2026 it must be paid at the same time as wages (each payday)","State a rate other than 12% as the current rate
+Invent a dollar figure for the maximum super contribution base",answer,"Your employer must pay at least **12%** of your qualifying earnings into your super (as of September 2026).
+
+Qualifying earnings means the pay you get for your usual hours. It also includes things like commissions. Overtime usually doesn't count.
+
+Some employers pay more than 12%. There is also a top limit on the earnings your employer must pay super on.
+
+From 1 July 2026, your employer must pay your super every payday, at the same time as your wages.
+
+**Example:** If you earn $1,000 in qualifying earnings, your employer pays at least $120 into your super.
+
+You can check your payslip, your super fund app or myGov. Rates can change, so check the ATO for the latest.","ato-explaining-qualifying-earnings, ms-super-contributions, ms-what-is-payday-super",False,,,,,,

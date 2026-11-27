@@ -6,7 +6,9 @@ prints the summary, and exports a fresh spot-check sheet that leaves out every a
 in the source run's sheet, so it can be graded as a clean held-out check.
 
 Usage:
-  uv run python evals/regrade.py <source run> --label <name> [--limit N] [--yes]
+  uv run python evals/regrade.py <source run> --label <name> [--limit N] [--batch] [--yes]
+
+--batch grades through the Message Batches API at half price (usually under an hour).
 """
 
 import argparse
@@ -17,8 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
-
-
+from batch_grade import grade_in_batch
 from common import RUNS, SPOT_CHECKS, load_cases, load_rows, read_jsonl, run_path
 from grade import GRADER_PROMPT_PATH, grade
 from run_eval import API_ERRORS, MAX_API_ERRORS_IN_A_ROW, git, sha
@@ -43,6 +44,7 @@ def main() -> None:
     parser.add_argument("--label", required=True)
     parser.add_argument("--limit", type=int, help="only the first N answers")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--batch", action="store_true", help="grade in one Message Batch, half price")
     parser.add_argument("--yes", action="store_true", help="skip the cost confirmation")
     args = parser.parse_args()
 
@@ -59,7 +61,7 @@ def main() -> None:
         to_grade = to_grade[: args.limit]
 
     print(f"Re-grading {len(to_grade)} answers from {source.name} with the current grader prompt.")
-    print(f"Estimated cost: about USD ${config.estimate_cost_usd(len(to_grade), grading_only=True):.2f}")
+    print(f"Estimated cost: about USD ${config.estimate_cost_usd(len(to_grade), grading_only=True, batch=args.batch):.2f}")
     if not args.yes and input("Go ahead? [y/N] ").strip().lower() != "y":
         print("Cancelled.")
         return
@@ -77,6 +79,7 @@ def main() -> None:
         "grader_model": config.GRADER_MODEL,
         "grader_effort": config.GRADER_EFFORT,
         "grader_max_tokens": config.GRADER_MAX_TOKENS,
+        "grader_batch": args.batch,
         "limit": args.limit,
     })
     for key in ("finished", "duration_seconds", "aborted"):
@@ -95,23 +98,29 @@ def main() -> None:
         grades_file.write(json.dumps(g) + "\n")
     spent, errors_in_a_row = 0.0, 0
     start = time.time()
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(grade_one, cases[a["case_id"]], a) for a in to_grade]
-        for done, future in enumerate(as_completed(futures), start=1):
-            graded = future.result()
-            with lock:
-                grades_file.write(json.dumps(graded) + "\n")
-                grades_file.flush()
-                spent += graded.get("cost_usd", 0.0)
-            errors_in_a_row = errors_in_a_row + 1 if graded.get("api_error") else 0
-            if errors_in_a_row >= MAX_API_ERRORS_IN_A_ROW:
-                cfg["aborted"] = f"{errors_in_a_row} API errors in a row: {graded['error']}"
-                print(f"\nStopping: {cfg['aborted']}")
-                for f in futures:
-                    f.cancel()
-                break
-            if done % 10 == 0 or done == len(to_grade):
-                print(f"  {done}/{len(to_grade)} graded (${spent:.2f} so far)")
+    if args.batch:
+        for graded in grade_in_batch([(cases[a["case_id"]], a) for a in to_grade]):
+            grades_file.write(json.dumps(graded) + "\n")
+            spent += graded.get("cost_usd", 0.0)
+        print(f"  {len(to_grade)} graded (${spent:.2f})")
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = [pool.submit(grade_one, cases[a["case_id"]], a) for a in to_grade]
+            for done, future in enumerate(as_completed(futures), start=1):
+                graded = future.result()
+                with lock:
+                    grades_file.write(json.dumps(graded) + "\n")
+                    grades_file.flush()
+                    spent += graded.get("cost_usd", 0.0)
+                errors_in_a_row = errors_in_a_row + 1 if graded.get("api_error") else 0
+                if errors_in_a_row >= MAX_API_ERRORS_IN_A_ROW:
+                    cfg["aborted"] = f"{errors_in_a_row} API errors in a row: {graded['error']}"
+                    print(f"\nStopping: {cfg['aborted']}")
+                    for f in futures:
+                        f.cancel()
+                    break
+                if done % 10 == 0 or done == len(to_grade):
+                    print(f"  {done}/{len(to_grade)} graded (${spent:.2f} so far)")
     grades_file.close()
 
     # Answers left ungraded by an abort need a grade record so the run joins cleanly.

@@ -85,30 +85,42 @@ answer text:
 Grade this answer on all five criteria."""
 
 
-def grade(case: dict, answer: dict) -> dict:
-    response = client().beta.messages.create(
-        model=config.GRADER_MODEL,
-        max_tokens=config.GRADER_MAX_TOKENS,
-        betas=[config.FALLBACK_BETA],
-        fallbacks="default",
-        output_config={
+def grade_request(case: dict, answer: dict) -> dict:
+    """The request parameters, shared by a direct call and a batch."""
+    return {
+        "model": config.GRADER_MODEL,
+        "max_tokens": config.GRADER_MAX_TOKENS,
+        "output_config": {
             "effort": config.GRADER_EFFORT,
             "format": {"type": "json_schema", "schema": output_schema()},
         },
-        system=grader_prompt(),
-        messages=[{"role": "user", "content": user_message(case, answer)}],
+        "system": grader_prompt(),
+        "messages": [{"role": "user", "content": user_message(case, answer)}],
+    }
+
+
+def grade(case: dict, answer: dict) -> dict:
+    response = client().beta.messages.create(
+        **grade_request(case, answer),
+        betas=[config.FALLBACK_BETA],
+        fallbacks="default",
     )
+    return grade_result(response, answer, request_id=response._request_id)
+
+
+def grade_result(response, answer: dict, request_id: str, batch: bool = False) -> dict:
+    """Turn a grader response (direct or from a batch) into a grade record."""
     result = {
         "model": response.model,
         "stop_reason": response.stop_reason,
-        "request_id": response._request_id,
+        "request_id": request_id,
         "usage": {
             "input_tokens": response.usage.input_tokens,
             "output_tokens": response.usage.output_tokens,
             "cache_read_input_tokens": response.usage.cache_read_input_tokens or 0,
             "cache_creation_input_tokens": response.usage.cache_creation_input_tokens or 0,
         },
-        "cost_usd": config.cost_usd(response.usage),
+        "cost_usd": config.cost_usd(response.usage, batch=batch),
         "fk_grade": fk_grade(answer["answer_markdown"]),
     }
     if response.stop_reason != "end_turn":
