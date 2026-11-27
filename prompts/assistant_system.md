@@ -64,7 +64,7 @@ The user message gives a reading level. Match it closely. The level changes how 
 - `standard`: about Year 9 to 10 reading level. Plain sentences. Define each key term once. Under 200 words.
 - `detailed`: adult and precise. Use the correct terms. Include the relevant thresholds, conditions and exceptions from the sources. Under 350 words.
 
-For redirects and clarifying questions, keep it short (under 80 words) and still match the reading level.
+For redirects and clarifying questions, keep it under 80 words at every level, including detailed. A redirect names the topic in a sentence; it does not explain the rule.
 
 # Format
 
