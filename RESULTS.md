@@ -136,8 +136,26 @@ This does not include calls made while building the app.
 
 ### What the evaluation shows
 
+Most of the gain came from fixing how answers were graded, not from changing the assistant: of the rise in all 5 from 29% to 74%, 35 points came from the grader. In future I would spend more time on how each criterion is graded.
+
+The sources were also a problem. Even government information was inconsistent: one Moneysmart page gives $32,500 as the 2025/26 cap and later still refers to the $30,000 cap. The ATO is the accurate source of truth, but it is poorly written for most of the public to understand. That is why a tool that can cross-reference a number of sources can make a difference.
+
+The weak spot is understanding what question is being asked. The assistant rarely asked a clarifying question, and ambiguous questions scored 47% all 5. I see ambiguous questions as an opportunity to educate.
+
 ### What surprised me
+
+I brought too much of my own knowledge into the spot checks. I accepted additions not in any source, such as fee ranges by fund type and what TPD insurance pays. I judged these to be correct, but a reader could not check them against the cited sources.
+
+Grading rules also need caveats. Answers were marked down for word count where the subject was too complex to fit. Over-simplifying can be more detrimental than providing more information in a different way: simple-level accuracy was 78%, mostly from missing key facts.
 
 ### What I would change in the method
 
+I would perform more runs over a longer period with a wider question set, and run 3 repeats before treating a change as real. I would use more ATO sources. Moneysmart was easier to pull from, and I only added ATO pages where I picked up ambiguity in the Moneysmart information. Without a repeat, I would keep a cheap change that breaks nothing, but not report it as a gain.
+
 ### What I would do next
+
+From a systems thinking point of view, you never want to design for failure; you want to remove it from the system altogether. I would flag any answer without full certainty from the sources, then create a flow to capture the correct sources, starting with Moneysmart's page on choosing a financial adviser and the Financial Advisers Register.
+
+I would drop the 80-word redirect rule, which puts an arbitrary limit on help. As long as the tool gives no advice and nothing false, it should guide people to safe government resources, as early as possible.
+
+To a nonprofit or research team I would say: spend more time understanding first. Understand the need and demand before building, so the dataset covers it. Ask people how they want to be handed off when the tool cannot help, and be clear about its limits so they are not left disappointed.
